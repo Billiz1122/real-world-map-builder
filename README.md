@@ -153,3 +153,13 @@ Tested on Windows with Blender 5.2.2, a Ryzen 5 2600X, 32 GB RAM and GTX 1080 Ti
 ## License and data
 
 [MIT](LICENSE) covers the original source and synthetic examples. [External tools and models](THIRD_PARTY.md) have their own terms. Keep [OpenStreetMap attribution](https://www.openstreetmap.org/copyright) with shared maps. Use imagery you have permission to process. Keep source photos, credentials, machine configuration and model weights outside version control.
+
+### Bang Saen roundabout · ป้ายวงเวียนบางแสน
+
+![Bang Saen welcome sign · Blender](docs/images/WelcomeSign.png)
+
+This separate Blender render shows a custom modeling pass with approximate dimensions and ornament. Open the [front](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=13.28394%2C100.915847&heading=232&pitch=5&fov=65) or [back](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=13.283678%2C100.915531&heading=57&pitch=4&fov=32) in Google Maps. This helper prints a panorama link without downloading imagery or generating geometry.
+
+~~~bash
+python real-world-map-builder/scripts/streetview.py 13.28394 100.915847 --heading 232 --pitch 5 --fov 65
+~~~

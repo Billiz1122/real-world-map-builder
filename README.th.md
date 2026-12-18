@@ -76,3 +76,13 @@ $cli = (Resolve-Path "real-world-map-builder/scripts/rwm.py").Path
 ขนาดพื้นที่ของ build เป็นสี่เหลี่ยม ค่าที่ใส่คือครึ่งหนึ่งของความยาวด้าน เช่น 120 จะได้พื้นที่ 240 × 240 เมตร ส่วน scan ยังไม่มีมาตราส่วนจริงจนกว่าจะเทียบกับระยะอ้างอิง ห้ามถือว่าพื้นผิวด้านที่กล้องมองไม่เห็นเป็นข้อมูลที่วัดได้
 
 เก็บไฟล์ต้นฉบับ แบบจำลอง น้ำหนักโมเดล และพาธเครื่องไว้นอกที่เก็บซอร์ส เมื่อแจกจ่ายแมพให้ตรวจสิทธิ์ภาพและระบุเครดิตตามแหล่งข้อมูล ดู [ข้อมูลส่วนประกอบภายนอก](THIRD_PARTY.md)
+
+### Bang Saen roundabout · ป้ายวงเวียนบางแสน
+
+![Bang Saen welcome sign · Blender](docs/images/WelcomeSign.png)
+
+ภาพเรนเดอร์ป้ายที่ปั้นแยกใน Blender ตัวอย่างนี้แสดงงานเก็บรายละเอียดด้วยมือ ขนาดและลวดลายเป็นค่าประมาณ เปิดดู [ด้านหน้า](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=13.28394%2C100.915847&heading=232&pitch=5&fov=65) หรือ [ด้านหลัง](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=13.283678%2C100.915531&heading=57&pitch=4&fov=32) ใน Google Maps ได้ คำสั่งนี้สร้างลิงก์อย่างเดียว
+
+~~~bash
+python real-world-map-builder/scripts/streetview.py 13.28394 100.915847 --heading 232 --pitch 5 --fov 65
+~~~

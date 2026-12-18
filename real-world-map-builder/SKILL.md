@@ -57,3 +57,8 @@ For a finished map, inspect aerial and pedestrian views, prioritize landmarks an
 The generator reimports its FBX and checks object count, positions and dimensions within 5 mm. After edits re-export and repeat checks on the actual handoff. Verify scale against a known distance in the target importer when available. Keep metric scale unless requested otherwise. Provide Map.blend, Map.fbx, report.json, CREDITS.txt and any referenced textures together. Keep raw map caches local. Follow https://www.openstreetmap.org/copyright and attribution guidelines for the intended distribution. Flag missing sources and untested runtime behavior. For local handoff leave Studio import and publishing to the user unless separately requested.
 
 
+
+
+## Street View orientation
+
+Run `python scripts/streetview.py 13.28394 100.915847 --heading 232 --pitch 5 --fov 65` from this skill folder. Use a road viewpoint facing the target. Open the resulting Google Maps URL in a browser for visual orientation. If the screen stays black after Maps resolves the panorama, reload once. Check the subject and capture date visually at each viewpoint. A URL alone does not confirm coverage. Record the links and uncertainties. Do not scrape, trace, download or redistribute imagery. Use rights-cleared inputs for textures, 3D reconstruction and numerical comparison.
