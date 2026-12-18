@@ -1,0 +1,134 @@
+<div align="center">
+
+# Real World Map Builder · V4
+
+**Build a Blender district from a map pin. Refine individual buildings from photographs.**
+
+[Quick start](#quick-start) · [Install for AI agents](#install-for-ai-agents) · [Examples](#examples) · [CLI & benchmarks](docs/advanced.md) · [ภาษาไทย](README.th.md)
+
+![Blender render of a Barcelona district with tree-lined streets, courtyards and extruded buildings](docs/images/district.png)
+
+**Barcelona, Spain** · 240 × 240 m · 50 building meshes · 106 mapped trees · 7,820 triangles
+
+<sub>Blender presentation render with custom lighting and materials. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</sub>
+
+</div>
+
+Use this [Agent Skill](real-world-map-builder/SKILL.md) or the Python CLI to turn OpenStreetMap data, overlapping photos and video frames into editable 3D assets. Keep the original geometry in Blender and export a lighter FBX for a game editor such as Roblox Studio.
+
+The district above shows estimated massing. The builder inferred 39 heights from floor counts and used a default height for 11 others. For closer views, supply photos and measured dimensions.
+
+## Quick start
+
+**Windows PowerShell** · Install [Python 3.11](https://www.python.org/downloads/), [uv](https://docs.astral.sh/uv/), [Git](https://git-scm.com/downloads), curl and [Blender](https://www.blender.org/download/). Make Blender available on PATH or replace the Blender assignment below with the full path to your executable.
+
+~~~powershell
+git clone https://github.com/Billiz1122/real-world-map-builder.git
+Set-Location real-world-map-builder
+
+$env:RWM_HOME = Join-Path $env:LOCALAPPDATA "rwm-runtime"
+$blender = (Get-Command blender -ErrorAction Stop).Source
+python setup.py $env:RWM_HOME
+$py = Join-Path $env:RWM_HOME "venv/Scripts/python.exe"
+$cli = (Resolve-Path "real-world-map-builder/scripts/rwm.py").Path
+
+& $py $cli doctor
+& $py $cli fit real-world-map-builder/references/example.json work/demo --blender $blender
+~~~
+
+Open [the example inputs](real-world-map-builder/references/example.json) to see the camera settings. The demo runs locally with the included synthetic images and needs no GPU model or API key. Choose a fresh output folder for each run.
+
+| Open in `work/demo` | What to look for |
+|---|---|
+| `Editable.blend` | Individual parts and UVs |
+| `Game.blend` and `Game.fbx` | Batched scene and exported mesh |
+| `Atlas.png` | Projected facade textures |
+| `compare2.png` and `REVIEW.md` | Independent camera comparison and areas to inspect |
+
+## Install for AI agents
+
+Install the runtime above once. Then copy **only the inner** `real-world-map-builder` folder, including its scripts and references, into your target project. Choose one destination per project.
+
+| Client | Project directory | How to start |
+|---|---|---|
+| [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/` | `$real-world-map-builder` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | `/real-world-map-builder` |
+| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) | `.github/skills/` | Ask the agent to use the real-world-map-builder skill |
+| Other local agents | Any readable folder | Read `SKILL.md` and invoke `scripts/rwm.py` with the runtime Python |
+
+From the cloned repository, set your project path and choose the directory from the table.
+
+~~~powershell
+$project = "C:/path/to/your-project"
+$skills = Join-Path $project ".agents/skills"
+$target = Join-Path $skills "real-world-map-builder"
+if (Test-Path $target) { throw "A skill already exists at $target" }
+New-Item -ItemType Directory -Force $skills | Out-Null
+Copy-Item -Recurse ./real-world-map-builder $target
+
+# Launch the agent from this shell to inherit the runtime location.
+$env:Path = "$(Split-Path $py);$(Split-Path $blender);$env:Path"
+Set-Location $project
+& $py "$target/scripts/rwm.py" doctor
+~~~
+
+For GUI agents, set `RWM_HOME` and PATH in the agent environment or use [local configuration](docs/advanced.md#optional-backends). Tell the agent to invoke the Python executable reported by `doctor`. Start a new session after installation. The agent needs local shell and file access. Visual review also needs image inspection. A hosted agent needs its own environment with the tools installed.
+
+**Try this prompt**
+
+> Use real-world-map-builder to create a 240 m square around 41.3919, 2.1650. Run doctor first, build a Blender blockout, and list buildings with estimated heights. Keep the credits and export FBX locally.
+
+## Examples
+
+### Build the district above
+
+~~~powershell
+& $py $cli build 41.3919 2.1650 120 work/barcelona --blender $blender
+~~~
+
+The third argument is **half the side length in metres**. Open `Map.blend` and use `plan.svg` and `SHOTS.md` to plan facade photos. Live map data can change. This command sends a bounding box to a map service. To work offline, add `--source path/to/local-osm.json` with an OSM map JSON or Overpass geometry export.
+
+### Check a facade from a new angle
+
+| Synthetic reference | Blender render after fitting |
+|:---:|:---:|
+| ![Synthetic building reference](real-world-map-builder/references/ref0.png) | ![Rendered two-storey facade with fitted texture](docs/images/facade.png) |
+
+The demo uses two cameras for fitting and reserves a third for validation. Below, the reference, unlit render and error map share the same viewpoint. Brighter edges show where the projection still differs.
+
+![Held-out camera view, fitted result and pixel difference heatmap](docs/images/validation.png)
+
+[Camera and landmark guide](real-world-map-builder/references/multiview.md) · [Example JSON](real-world-map-builder/references/example.json)
+
+### Choose a workflow
+
+| Input | Commands | Output |
+|---|---|---|
+| Coordinates or local OSM data | `build` | Metric blockout, capture plan, FBX |
+| Local video or stills | `capture` | Selected frames and contact sheets |
+| Calibrated photos | `fit` | Editable geometry, UV atlas, visual checks |
+| Overlapping photos | `scan` → `assemble` | Textured OBJ, scaled Blender asset, FBX |
+| Transparent object cutout | `shape` → `paint` | AI-generated GLB with inferred surfaces |
+
+<details>
+<summary><strong>Optional installs and hardware</strong></summary>
+
+Run these from the cloned repository. Choose the components you need.
+
+~~~powershell
+# Windows x64 CPU photogrammetry
+python setup.py $env:RWM_HOME --scan
+
+# Optional NVIDIA inference after reviewing Tencent model terms
+python setup.py $env:RWM_HOME --hunyuan --paint
+~~~
+
+Tested on Windows with Blender 5.2.2, a Ryzen 5 2600X, 32 GB RAM and GTX 1080 Ti. A synthetic 14-view scan registered all 14 cameras and produced 97,364 triangles. The Blender export test reduced this to 25,000. Check scale against a measured span and inspect silhouettes before using the asset in a game.
+
+[Full commands, hardware notes and test reproduction](docs/advanced.md)
+
+</details>
+
+## License and data
+
+[MIT](LICENSE) covers the original source and synthetic examples. [External tools and models](THIRD_PARTY.md) have their own terms. Keep [OpenStreetMap attribution](https://www.openstreetmap.org/copyright) with shared maps. Use imagery you have permission to process. Keep source photos, credentials, machine configuration and model weights outside version control.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Real World Map Builder V4"
+  short_description: "Scan real sites, refine Blender maps and export FBX"
+  default_prompt: "Use $real-world-map-builder to check installed tools and build a measured Blender scene from my photos or map data."

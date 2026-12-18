@@ -1,0 +1,59 @@
+---
+name: real-world-map-builder
+description: Build and refine real-world Blender maps from OSM, map pins, local video and multi-angle photos. Use for สร้างแมพเหมือนจริง 1 ต่อ 1, เทียบรูปหลายมุม, แก้โมเดลและ Texture, COLMAP, OpenMVS, Hunyuan3D, scan to FBX, shot lists, frame triage, streets, parks, water, facades, UV atlases, iterative render matching, optimization and local Roblox FBX handoff.
+---
+
+# Real World Map Builder V4
+
+Start with python scripts/rwm.py doctor from this skill directory. Resolve relative tool paths against the skill directory and user data against its workspace. The portable CLI uses RWM_HOME, RWM_CONFIG or ~/.config/real-world-map-builder/config.json. Keep system-specific configuration outside the skill. Invoke build, fit and capture through rwm.py to inherit Blender configuration. No account, remote inference, model download or third-party executable is needed for the basic map beyond Blender and Python dependencies. Use only installed and authorized tools.
+
+## Choose an evidence source
+
+- For an area, first run build and inspect district.json. For known facades with limited but calibrated images use fit. For overlapping static photographs run python scripts/rwm.py scan PHOTOS NEW_FOLDER. Inspect sparse coverage and the textured OBJ. Use --ordered for correctly ordered sequences and --single-camera only with a fixed lens and image size. Use --resume after interruption only when upstream artifacts remain intact. Matching scales quadratically for unordered sets. Subdivide large districts into overlapping blocks and use shared surveyed controls.
+- For a regular scan with measured full X width in meters, run python scripts/rwm.py assemble SCAN.obj NEW_FOLDER --width METRES. Add --budget TRIANGLES only if needed, inspect UV seams, compare editable and optimized silhouettes and retain material files. This grounds and centers a standalone asset. If the reconstruction is tilted, has outliers or needs geolocation, align and crop a copy with measured control points first. Place only after checking common scale and orientation. Keep acquisition evidence and an independent validation set.
+- For an isolated prop with incomplete coverage, use python scripts/rwm.py shape CUTOUT.png NEW.glb. Optional paint uses python scripts/rwm.py paint CUTOUT.png TEXTURED.glb --mesh NEW.glb. Use transparent RGBA, no people or private data. Label generated surfaces inferred. Never replace trusted measured geometry with a guess or claim inferred surfaces are true observations. Use the separately installed Tencent backend only where permitted. Prefer photo-based UVs for faithful reproduction.
+- Default scan resources derive from RAM and logical CPU count. Start at 8 threads and 2000 px on a 32 GB, 12-thread machine. Use --threads and --size for tighter budgets. Use one GPU process at a time. Run shape and paint as separate processes. On older GPUs test --resolution 96 for shape and 512 for paint first. Larger runs need additional VRAM. Keep neural assets separate from public source and never publish work implicitly.
+
+For photo matching, realistic streets or texture work, read [the multi-view workflow](references/multiview.md). Use the agent to inspect all views, prepare the landmark job, diagnose mismatches and run successive corrections. A blockout alone does not complete a realism request. Use scripts/fit.py, which invokes scripts/review.py in background Blender. Deliver Editable.blend, Game.blend, Game.fbx and available atlases with the source credits for V4. Use the base-only file list below for blockouts.
+
+Identify the pin and requested extent. Distinguish a URL camera center from a destination. If ambiguous ask for a pin or boundary. Treat the example below only as a test. Explain a square crop when using a radius. For an exact circle or polygon, intersect bounds with that region before meshing and update ground and report accordingly. Prefer the user's licensed survey data where available. Do not scrape, trace or extract Street View imagery. Use independently licensed photos for details.
+
+## Generate a base
+
+Resolve scripts relative to this file. Run in the task workspace with Python and a fresh work subfolder. Example in PowerShell, with $skill set to this skill's absolute directory:
+
+~~~powershell
+python "$skill/scripts/rwm.py" build 13.7466 100.5347 120 work/map01
+~~~
+
+Arguments are latitude, longitude, half-side in metres and new output directory. Pass --blender with the executable path if needed. The script starts a separate Blender background process. Never run export.py in the user's interactive scene. Uses Shapely 2.1+ with GEOS 3.10+. If missing, install wheels in an isolated Python environment and run build.py using its interpreter. The Windows helper also checks %LOCALAPPDATA%/RealWorldMapBuilder/pyXY for the matching Python version.
+
+Prefer --source path/to/file.json for existing OSM map JSON or Overpass JSON with way geometry. Otherwise the script queries OSM map API for small areas up to 200 m half-side or Overpass for larger ones. Only send public location queries appropriate to the task. Use local extracts for private, repeated or large requests. A sibling osm_LAT_LON_RADIUS.json is reused. Use a different parent for a fresh download. On timeout or throttling, honor retry guidance and use cached data or an extract. Avoid bulk API calls.
+
+## V4 district and media workflow
+
+After build.py, open plan.svg (north up, brown means cropped), district.json and SHOTS.md. Match numbered footprints to building IDs and coordinates before assigning images. Compass angles point toward the wall. They are geometric hints, not walking directions. Verify access and visibility. The scene includes closed OSM park, water and parking or pedestrian polygons where present, plus low-poly proxies for mapped trees only. Tree height defaults to 5 m. Area layers are clipped around roads and buildings. Relations, full terrain, hidden structures and grade-separated crossings still need review. Keep the credits with shared outputs.
+
+For a folder of authorized photos or video, first match the building from landmarks. Run the following for each building using its actual ID and a separate input directory. Use Python 3.11+ with NumPy and OpenCV. Preserve originals.
+
+~~~powershell
+python "$skill/scripts/rwm.py" capture work/map01 Building_123_0 work/photos/siteA
+~~~
+
+Review STATUS.md, capture/<id>/current.txt and that revision's sheet images and selection.json. Check every candidate for correct building, baseline, lighting, privacy and usable detail. Inspect discarded views if coverage is sparse. Sampling defaults to one second, Laplacian sharpness threshold 35, thumbnail difference threshold 3 and maximum 80 frames. Adjust --seconds, --sharp, --duplicate and --limit to suit the source. Content and option changes create a new revision. These heuristics cannot guarantee distinct viewpoints. Never treat candidate counts as completion.
+
+Use the accepted views in a calibrated fit job. A side in paint may use "auto" instead of training indices, for example {"front":"auto","right":"auto","back":"auto"}. This ranks up to three training views by incidence, projected area and valid mask coverage. Supply masks for occlusions. Check REVIEW.md for coverage gaps, landmark errors and regional outliers. Inspect the images even if no thresholds fired. Record addressed defects per building in the task workspace. Preserve a separate locked validation set. Keep generated or inferred content labeled separately from measured parts. Keep original media and captures local.
+
+The workflow is independently implemented. Design references are [UrbanWorld2.0](https://github.com/tsinghua-fib-lab/UrbanWorld2.0) for layered districts and visual correction and [city3d-skill](https://github.com/ildargiv/city3d-skill) for capture planning and incremental review. No external inference service or model weights are needed. Use the local calibrated workflow unless a different reconstruction method is requested.
+
+## Inspect and refine
+
+Read report.json and check counts, coverage, gaps and estimated dimensions. Local +X east, +Y north, +Z up, 1 Blender unit per metre. Roads use unioned planar surfaces 35 mm above ground, simplified at 8 cm and clipped into 128 m tiles (--tile adjusts size). Building heights use metres, then levels × 3.2 m, then 6.4 m. This flat blockout omits relation-only footprints, true bridge levels, slopes, interiors and fine detail. Check cut buildings, missing courtyards, junctions and overpasses before calling it finished. Never present guesses as surveyed dimensions.
+
+For a finished map, inspect aerial and pedestrian views, prioritize landmarks and correct geometry using permitted references. Reuse modular meshes, materials and atlases. Keep editable source objects. For game export batch static detail by material within nearby tiles, keeping interactive items separate. Use simple collision proxies where requested. Compare triangle counts, mesh counts and measured runtime where available. Avoid claiming a faster game from mesh counts alone.
+
+## Verify and deliver
+
+The generator reimports its FBX and checks object count, positions and dimensions within 5 mm. After edits re-export and repeat checks on the actual handoff. Verify scale against a known distance in the target importer when available. Keep metric scale unless requested otherwise. Provide Map.blend, Map.fbx, report.json, CREDITS.txt and any referenced textures together. Keep raw map caches local. Follow https://www.openstreetmap.org/copyright and attribution guidelines for the intended distribution. Flag missing sources and untested runtime behavior. For local handoff leave Studio import and publishing to the user unless separately requested.
+
+

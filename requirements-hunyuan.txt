@@ -1,0 +1,15 @@
+-r requirements.txt
+diffusers==0.32.2
+transformers==4.48.3
+huggingface-hub<1
+numba==0.61.2
+accelerate==1.4.0
+einops
+omegaconf
+safetensors
+trimesh>=4
+pymeshlab
+scikit-image
+pygltflib
+xatlas
+tqdm
