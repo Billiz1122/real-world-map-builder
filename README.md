@@ -6,17 +6,17 @@
 
 [Quick start](#quick-start) · [Install for AI agents](#install-for-ai-agents) · [Examples](#examples) · [CLI & benchmarks](docs/advanced.md) · [ภาษาไทย](README.th.md)
 
-![Blender render of a Barcelona district with tree-lined streets, courtyards and extruded buildings](docs/images/district.png)
+![Bang Saen Beach Blender study with palm trees, striped parasols and beach road](docs/images/BangSaen.png)
 
-**Barcelona, Spain** · 240 × 240 m · 50 building meshes · 106 mapped trees · 7,820 triangles
+**Bang Saen Beach, Thailand** · 236 m of shoreline · 37 meshes · 56,004 triangles
 
-<sub>Blender presentation render with custom lighting and materials. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</sub>
+<sub>Stylized scene built with the <a href="examples/bang_saen.py">included Blender script</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</sub>
 
 </div>
 
 Use this [Agent Skill](real-world-map-builder/SKILL.md) or the Python CLI to turn OpenStreetMap data, overlapping photos and video frames into editable 3D assets. Keep the original geometry in Blender and export a lighter FBX for a game editor such as Roblox Studio.
 
-The district above shows estimated massing. The builder inferred 39 heights from floor counts and used a default height for 11 others. For closer views, supply photos and measured dimensions.
+The beach example follows the approximate shoreline, promenade and road alignment. The buildings, palms, kiosks, colors and seating are illustrative. For a closer match to a specific site, supply calibrated photos and measured dimensions.
 
 ## Quick start
 
@@ -80,7 +80,28 @@ For GUI agents, set `RWM_HOME` and PATH in the agent environment or use [local c
 
 ## Examples
 
-### Build the district above
+### Rebuild Bang Saen Beach
+
+![Street-level render of the promenade and umbrellas](docs/images/Promenade.png)
+
+Run this standalone Blender example from the repository root. It uses a fixed, simplified layout derived from OpenStreetMap and a seeded prop generator. It runs offline. The generic build command produces the base map only.
+
+~~~powershell
+& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P examples/bang_saen.py -- work/bang-saen
+~~~
+
+Use a new output directory. Open `BangSaen.blend` or `BangSaen.fbx` and inspect the two PNG renders and `report.json`. Local X follows the shore toward the southeast. Y points inland. The file separates map features, decorative props and inferred buildings into collections.
+
+### Build a Barcelona district
+
+![Blender render of a Barcelona district with tree-lined streets, courtyards and extruded buildings](docs/images/district.png)
+
+**Barcelona, Spain** · 240 × 240 m · 50 building meshes · 106 mapped trees · 7,820 triangles
+
+<sub>Blender presentation render with custom lighting and materials. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</sub>
+
+The builder inferred 39 heights from floor counts and used a default height for 11 others.
+
 
 ~~~powershell
 & $py $cli build 41.3919 2.1650 120 work/barcelona --blender $blender

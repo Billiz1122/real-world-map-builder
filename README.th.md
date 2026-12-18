@@ -4,6 +4,22 @@
 
 [English](README.md) · [คู่มือคำสั่งและผลทดสอบ](docs/advanced.md)
 
+## หาดบางแสน ชลบุรี
+
+![ภาพมุมสูงของตัวอย่างหาดบางแสน](docs/images/BangSaen.png)
+
+พื้นที่จำลอง 236 × 190 เมตร รวม 37 ชิ้น 56,004 สามเหลี่ยม แนวชายฝั่ง ทางเดิน และถนนอิงข้อมูล © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) อาคาร ร่ม ต้นมะพร้าว และสีเป็นงานออกแบบประกอบฉาก
+
+![มุมมองจากชายหาด](docs/images/Promenade.png)
+
+หลังตั้งค่า Blender ตามคู่มือด้านล่าง ใช้คำสั่งนี้จากโฟลเดอร์หลักของรีโปเพื่อสร้างตัวอย่าง พร้อมไฟล์ Blender, FBX และภาพสองมุม เลือกโฟลเดอร์ปลายทางใหม่ทุกครั้ง ตัวอย่างนี้ใช้สคริปต์เฉพาะที่ทำงานออฟไลน์ได้
+
+~~~powershell
+& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P examples/bang_saen.py -- work/bang-saen
+~~~
+
+## ตัวอย่างจากคำสั่ง build
+
 ![ตัวอย่างโมเดลย่านบาร์เซโลนาที่สร้างจากข้อมูลแผนที่](docs/images/district.png)
 
 พื้นที่ 240 × 240 เมตร มีโมเดลอาคาร 50 ชิ้น ต้นไม้ 106 ต้น รวม 7,820 สามเหลี่ยม ใช้สีและแสงสำหรับภาพนำเสนอ ความสูงอาคารประเมินจากจำนวนชั้น 39 หลัง อีก 11 หลังใช้ค่าเริ่มต้น ข้อมูลแผนที่ © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
