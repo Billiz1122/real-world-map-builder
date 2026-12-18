@@ -79,6 +79,12 @@ $cli = (Resolve-Path "real-world-map-builder/scripts/rwm.py").Path
 
 ### Bang Saen roundabout · ป้ายวงเวียนบางแสน
 
+**StreetFree แบบฟรี** · [คู่มือ Agent และวิธีสร้าง EXE](real-world-map-builder/references/street.md) · ค้นภาพจาก Panoramax พร้อมเครดิต ทำภาพจากไฟล์ 360° ของคุณ และสร้างลิงก์ Google Maps โดยไม่เปิดเบราว์เซอร์ ไม่ต้องมีคีย์ ภาพจาก Google ไม่รวมในโหมดนี้
+
+~~~bash
+python real-world-map-builder/scripts/rwm.py streetfree 13.28394 100.915847 --heading 232 --radius 200
+~~~
+
 ![Bang Saen welcome sign · Blender](docs/images/WelcomeSign.png)
 
 ภาพเรนเดอร์ป้ายที่ปั้นแยกใน Blender ตัวอย่างนี้แสดงงานเก็บรายละเอียดด้วยมือ ขนาดและลวดลายเป็นค่าประมาณ เปิดดู [ด้านหน้า](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=13.28394%2C100.915847&heading=232&pitch=5&fov=65) หรือ [ด้านหลัง](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=13.283678%2C100.915531&heading=57&pitch=4&fov=32) ใน Google Maps ได้ คำสั่งนี้สร้างลิงก์อย่างเดียว

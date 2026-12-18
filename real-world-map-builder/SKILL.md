@@ -1,6 +1,6 @@
 ---
 name: real-world-map-builder
-description: Build and refine real-world Blender maps from OSM, map pins, local video and multi-angle photos. Use for สร้างแมพเหมือนจริง 1 ต่อ 1, เทียบรูปหลายมุม, แก้โมเดลและ Texture, COLMAP, OpenMVS, Hunyuan3D, scan to FBX, shot lists, frame triage, streets, parks, water, facades, UV atlases, iterative render matching, optimization and local Roblox FBX handoff.
+description: Build and refine real-world Blender maps from OSM, Street View links, Panoramax, 360 photos, map pins, local video and multi-angle photos. Use for สร้างแมพเหมือนจริง 1 ต่อ 1, เทียบรูปหลายมุม, แก้โมเดลและ Texture, COLMAP, OpenMVS, Hunyuan3D, scan to FBX, shot lists, frame triage, streets, parks, water, facades, UV atlases, iterative render matching, optimization and local Roblox FBX handoff.
 ---
 
 # Real World Map Builder V4
@@ -56,9 +56,6 @@ For a finished map, inspect aerial and pedestrian views, prioritize landmarks an
 
 The generator reimports its FBX and checks object count, positions and dimensions within 5 mm. After edits re-export and repeat checks on the actual handoff. Verify scale against a known distance in the target importer when available. Keep metric scale unless requested otherwise. Provide Map.blend, Map.fbx, report.json, CREDITS.txt and any referenced textures together. Keep raw map caches local. Follow https://www.openstreetmap.org/copyright and attribution guidelines for the intended distribution. Flag missing sources and untested runtime behavior. For local handoff leave Studio import and publishing to the user unless separately requested.
 
+## Background street references
 
-
-
-## Street View orientation
-
-Run `python scripts/streetview.py 13.28394 100.915847 --heading 232 --pitch 5 --fov 65` from this skill folder. Use a road viewpoint facing the target. Open the resulting Google Maps URL in a browser for visual orientation. If the screen stays black after Maps resolves the panorama, reload once. Check the subject and capture date visually at each viewpoint. A URL alone does not confirm coverage. Record the links and uncertainties. Do not scrape, trace, download or redistribute imagery. Use rights-cleared inputs for textures, 3D reconstruction and numerical comparison.
+Read references/street.md. Default to the keyless external worker with no UI or paid API. Run python scripts/rwm.py streetfree LAT LON --heading DEGREES --radius 100 asynchronously. Use --save NEW_FOLDER for one supported licensed open photo with attribution. Do not open a browser or use Computer Use. If no match, report coverage honestly and return the generated Maps link. Confirm orientation and subject separately. For local rights-cleared 360 photos use pano-local. For explicitly requested Google metadata use streetview --check with coordinates and heading. Never use --view automatically or for reconstruction. Keep credentials private.

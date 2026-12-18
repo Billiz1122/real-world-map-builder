@@ -249,10 +249,19 @@ def scan(args):
 def main():
     if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
         print(
-            "rwm.py doctor | scan | assemble | shape | paint | build | capture | fit  [args]"
+            "rwm.py doctor | streetfree | streetview | pano-local | scan | assemble | shape | paint | build | capture | fit  [args]"
         )
         return
     mode, *args = sys.argv[1:]
+    if mode == "streetfree":
+        import streetfree
+        sys.exit(streetfree.main(args))
+    if mode == "streetview":
+        import streetview
+        sys.exit(streetview.main(args))
+    if mode == "pano-local":
+        import pano_local
+        return pano_local.main(args)
     if mode == "doctor":
         tools = {
             k: tool(k)
