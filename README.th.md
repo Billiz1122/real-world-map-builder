@@ -20,6 +20,40 @@ npx skills add Billiz1122/real-world-map-builder --skill real-world-map-builder
 | --quality medium | 2000 | 64 | 3 | ≤ 2 |
 | --quality low | 1280 | 32 | 2 | ≤ 1 |
 
+## ป้ายวงเวียนหาดบางแสน · V4.3
+
+[ภาพถ่ายจาก SSC Thailand](https://sscthailand.org/assets/sscprogram/sssc/img/2022/main07.jpg) · [Street View ด้านหน้า](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=13.28394%2C100.915847&heading=232&pitch=5&fov=65) · [Street View ด้านหลัง](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=13.283678%2C100.915531&heading=57&pitch=4&fov=32) · [ตำแหน่งวงเวียน](https://www.openstreetmap.org/node/6283064564)
+
+งานนี้ใช้ Agent ปรับโมเดลเดิมใน Blender ลองเทียบขอบม้วนสีขาวคาดทอง รอยต่อแผ่นป้าย และขั้นบันไดด้านหน้า แล้วดูตราพังงาเรือด้านหลัง
+
+| รุ่นก่อน | V4.3 High |
+|:---:|:---:|
+| <img src="docs/images/sign43/Old-Front.webp" width="460" alt="รุ่นก่อน · ด้านหน้า"> | <img src="docs/images/sign43/V43-Front.webp" width="460" alt="V4.3 · ด้านหน้า"> |
+| <img src="docs/images/sign43/Old-Rear.webp" width="460" alt="รุ่นก่อน · ด้านหลัง"> | <img src="docs/images/sign43/V43-Rear.webp" width="460" alt="V4.3 · ด้านหลัง"> |
+
+**[ดูภาพเทียบครบ 11 มุม รวมภาพระยะใกล้](docs/bang-saen-sign.md)**
+
+ทั้งสองคอลัมน์เป็นภาพเรนเดอร์ที่ใช้กล้องและแสงเดียวกัน ภาพ Street View ด้านหน้าและหลังใช้ยืนยันสถานที่ ขนาด ตัวอักษร ลวดลาย และส่วนที่ถูกบังยังเป็นค่าประมาณ คำสั่ง build สร้างผังตั้งต้น ส่วนรายละเอียดป้ายเป็นงานปั้นเพิ่มเติมเฉพาะจุด
+
+**ผลตรวจเมื่อนำ FBX กลับเข้า Blender** · รุ่นเต็มมี 66 เมช รวม 186,530 สามเหลี่ยม รุ่นสำหรับ Roblox ลดเหลือ 148,592 สามเหลี่ยม พร้อมฝังเท็กซ์เจอร์สีขนาด 2048 × 2048 พิกเซล ยังไม่ได้ทดสอบประสิทธิภาพใน Roblox Studio
+
+<details>
+<summary>ค้นภาพใกล้เคียงและสร้างลิงก์ Street View</summary>
+
+**StreetFree แบบฟรี** · [คู่มือ Agent และวิธีสร้าง EXE](real-world-map-builder/references/street.md) · ค้นภาพจาก Panoramax พร้อมเครดิต ทำภาพจากไฟล์ 360° ของคุณ และสร้างลิงก์ Google Maps โดยไม่เปิดเบราว์เซอร์ ไม่ต้องมีคีย์ ภาพจาก Google ไม่รวมในโหมดนี้
+
+~~~bash
+python real-world-map-builder/scripts/rwm.py streetfree 13.28394 100.915847 --heading 232 --radius 200
+~~~
+
+สร้างลิงก์ Google Maps ในเครื่องโดยไม่ดาวน์โหลดภาพ
+
+~~~bash
+python real-world-map-builder/scripts/streetview.py 13.28394 100.915847 --heading 232 --pitch 5 --fov 65
+~~~
+
+</details>
+
 ## หาดบางแสน · ภาพจริงเทียบกับโมเดล
 
 | BEFORE · ภาพถ่ายจริง | AFTER · โมเดล Blender |
@@ -132,19 +166,3 @@ $cli = (Resolve-Path "real-world-map-builder/scripts/rwm.py").Path
 ขนาดพื้นที่ของ build เป็นสี่เหลี่ยม ค่าที่ใส่คือครึ่งหนึ่งของความยาวด้าน เช่น 120 จะได้พื้นที่ 240 × 240 เมตร ส่วน scan ยังไม่มีมาตราส่วนจริงจนกว่าจะเทียบกับระยะอ้างอิง ห้ามถือว่าพื้นผิวด้านที่กล้องมองไม่เห็นเป็นข้อมูลที่วัดได้
 
 เก็บไฟล์ต้นฉบับ แบบจำลอง น้ำหนักโมเดล และพาธเครื่องไว้นอกที่เก็บซอร์ส เมื่อแจกจ่ายแมพให้ตรวจสิทธิ์ภาพและระบุเครดิตตามแหล่งข้อมูล ดู [ข้อมูลส่วนประกอบภายนอก](THIRD_PARTY.md)
-
-### Bang Saen roundabout · ป้ายวงเวียนบางแสน
-
-**StreetFree แบบฟรี** · [คู่มือ Agent และวิธีสร้าง EXE](real-world-map-builder/references/street.md) · ค้นภาพจาก Panoramax พร้อมเครดิต ทำภาพจากไฟล์ 360° ของคุณ และสร้างลิงก์ Google Maps โดยไม่เปิดเบราว์เซอร์ ไม่ต้องมีคีย์ ภาพจาก Google ไม่รวมในโหมดนี้
-
-~~~bash
-python real-world-map-builder/scripts/rwm.py streetfree 13.28394 100.915847 --heading 232 --radius 200
-~~~
-
-![Bang Saen welcome sign · Blender](docs/images/WelcomeSign.png)
-
-ภาพเรนเดอร์ป้ายที่ปั้นแยกใน Blender ตัวอย่างนี้แสดงงานเก็บรายละเอียดด้วยมือ ขนาดและลวดลายเป็นค่าประมาณ เปิดดู [ด้านหน้า](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=13.28394%2C100.915847&heading=232&pitch=5&fov=65) หรือ [ด้านหลัง](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=13.283678%2C100.915531&heading=57&pitch=4&fov=32) ใน Google Maps ได้ คำสั่งนี้สร้างลิงก์อย่างเดียว
-
-~~~bash
-python real-world-map-builder/scripts/streetview.py 13.28394 100.915847 --heading 232 --pitch 5 --fov 65
-~~~

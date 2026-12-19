@@ -24,6 +24,40 @@ npx skills add Billiz1122/real-world-map-builder --skill real-world-map-builder
 | --quality medium | 2000 | 64 | 3 | ≤ 2 |
 | --quality low | 1280 | 32 | 2 | ≤ 1 |
 
+## Bang Saen welcome sign · V4.3
+
+[SSC Thailand photograph](https://sscthailand.org/assets/sscprogram/sssc/img/2022/main07.jpg) · [Front in Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=13.28394%2C100.915847&heading=232&pitch=5&fov=65) · [Rear in Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=13.283678%2C100.915531&heading=57&pitch=4&fov=32) · [Roundabout on OpenStreetMap](https://www.openstreetmap.org/node/6283064564)
+
+This custom Blender model shows how the agent refined the previous sign. Compare the white and gold scroll edges, panel seams and steps in the front view, then check the ship’s wheel emblem on the back.
+
+| Previous model | V4.3 High |
+|:---:|:---:|
+| <img src="docs/images/sign43/Old-Front.webp" width="460" alt="Previous model · Front"> | <img src="docs/images/sign43/V43-Front.webp" width="460" alt="V4.3 · Front"> |
+| <img src="docs/images/sign43/Old-Rear.webp" width="460" alt="Previous model · Rear"> | <img src="docs/images/sign43/V43-Rear.webp" width="460" alt="V4.3 · Rear"> |
+
+**[View all 11 matched pairs, including close-ups](docs/bang-saen-sign.md)**
+
+Both columns show Blender renders with matching cameras and lighting. The linked street views helped confirm the location. Dimensions, lettering, ornament and hidden surfaces are approximate. The gallery shows a custom build. The map command alone produces a base layout.
+
+**FBX check in Blender** · The full model has 186,530 triangles across 66 meshes. The Roblox export has 148,592 triangles and an embedded 2048 × 2048 color atlas. Both files were reimported into Blender. Roblox Studio performance remains untested.
+
+<details>
+<summary>Find nearby photos and generate a Street View link</summary>
+
+**Free background worker** · [StreetFree instructions](real-world-map-builder/references/street.md) · Search Panoramax, save an open photo with credit, or render your own 360° views. Google Maps links are generated locally. No browser automation.
+
+~~~bash
+python real-world-map-builder/scripts/rwm.py streetfree 13.28394 100.915847 --heading 232 --radius 200
+~~~
+
+Generate a Google Maps link locally without downloading imagery.
+
+~~~bash
+python real-world-map-builder/scripts/streetview.py 13.28394 100.915847 --heading 232 --pitch 5 --fov 65
+~~~
+
+</details>
+
 ## Bang Saen, Thailand · Before and after
 
 | BEFORE · Real photographs | AFTER · Blender renders |
@@ -204,19 +238,3 @@ Tested on Windows with Blender 5.2.2, a Ryzen 5 2600X, 32 GB RAM and GTX 1080 Ti
 ## License and data
 
 [MIT](LICENSE) covers the original source and synthetic examples. [External tools and models](THIRD_PARTY.md) have their own terms. Keep [OpenStreetMap attribution](https://www.openstreetmap.org/copyright) with shared maps. Use imagery you have permission to process. Keep source photos, credentials, machine configuration and model weights outside version control.
-
-### Bang Saen roundabout · ป้ายวงเวียนบางแสน
-
-**Free background worker** · [StreetFree instructions](real-world-map-builder/references/street.md) · Search Panoramax, save an open photo with credit, or render your own 360° views. Google Maps links are generated locally. No browser automation.
-
-~~~bash
-python real-world-map-builder/scripts/rwm.py streetfree 13.28394 100.915847 --heading 232 --radius 200
-~~~
-
-![Bang Saen welcome sign · Blender](docs/images/WelcomeSign.png)
-
-This separate Blender render shows a custom modeling pass with approximate dimensions and ornament. Open the [front](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=13.28394%2C100.915847&heading=232&pitch=5&fov=65) or [back](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=13.283678%2C100.915531&heading=57&pitch=4&fov=32) in Google Maps. This helper prints a panorama link without downloading imagery or generating geometry.
-
-~~~bash
-python real-world-map-builder/scripts/streetview.py 13.28394 100.915847 --heading 232 --pitch 5 --fov 65
-~~~
