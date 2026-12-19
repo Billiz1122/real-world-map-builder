@@ -26,18 +26,15 @@ npx skills add Billiz1122/real-world-map-builder --skill real-world-map-builder
 
 ## Bang Saen welcome sign · V4.3
 
-[SSC Thailand photograph](https://sscthailand.org/assets/sscprogram/sssc/img/2022/main07.jpg) · [Front in Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=13.28394%2C100.915847&heading=232&pitch=5&fov=65) · [Rear in Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=13.283678%2C100.915531&heading=57&pitch=4&fov=32) · [Roundabout on OpenStreetMap](https://www.openstreetmap.org/node/6283064564)
+![Bang Saen welcome sign with gold Thai lettering and rolled edges](docs/images/sign43/V43-Angle.webp)
 
-This custom Blender model shows how the agent refined the previous sign. Compare the white and gold scroll edges, panel seams and steps in the front view, then check the ship’s wheel emblem on the back.
-
-| Previous model | V4.3 High |
+| Front | Rear |
 |:---:|:---:|
-| <img src="docs/images/sign43/Old-Front.webp" width="460" alt="Previous model · Front"> | <img src="docs/images/sign43/V43-Front.webp" width="460" alt="V4.3 · Front"> |
-| <img src="docs/images/sign43/Old-Rear.webp" width="460" alt="Previous model · Rear"> | <img src="docs/images/sign43/V43-Rear.webp" width="460" alt="V4.3 · Rear"> |
+| ![Front](docs/images/sign43/V43-Front.webp) | ![Rear](docs/images/sign43/V43-Rear.webp) |
 
-**[View all 11 matched pairs, including close-ups](docs/bang-saen-sign.md)**
+**[Explore all 11 renders](docs/bang-saen-sign.md)** · [SSC Thailand photograph](https://sscthailand.org/assets/sscprogram/sssc/img/2022/main07.jpg) · [Front in Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=13.28394%2C100.915847&heading=232&pitch=5&fov=65) · [Rear in Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=13.283678%2C100.915531&heading=57&pitch=4&fov=32) · [Roundabout on OpenStreetMap](https://www.openstreetmap.org/node/6283064564)
 
-Both columns show Blender renders with matching cameras and lighting. The linked street views helped confirm the location. Dimensions, lettering, ornament and hidden surfaces are approximate. The gallery shows a custom build. The map command alone produces a base layout.
+The agent modeled the lettering, rolled edges and ship’s wheel emblem in Blender after checking the location from the front and rear. The base map command generates the layout. Dimensions and hidden details are estimates.
 
 **FBX check in Blender** · The full model has 186,530 triangles across 66 meshes. The Roblox export has 148,592 triangles and an embedded 2048 × 2048 color atlas. Both files were reimported into Blender. Roblox Studio performance remains untested.
 
@@ -57,29 +54,6 @@ python real-world-map-builder/scripts/streetview.py 13.28394 100.915847 --headin
 ~~~
 
 </details>
-
-## Bang Saen, Thailand · Before and after
-
-| BEFORE · Real photographs | AFTER · Blender renders |
-|:---:|:---:|
-| <img src="docs/images/BangSaen-Photo.jpg" alt="Bang Saen beach umbrellas, real photo" width="460"> | <img src="docs/images/Beach-After.png" alt="Bang Saen umbrellas, Blender render" width="460"> |
-| <img src="docs/images/Walk-Photo.jpg" alt="Bang Saen palm promenade, real photo" width="460"> | <img src="docs/images/Walk-After.png" alt="Bang Saen promenade, Blender render" width="460"> |
-
-The photos show the real location for comparison. The Blender scene was built independently using OpenStreetMap and procedural geometry. Camera positions, colors and umbrella counts differ.
-
-[Slyronit](https://commons.wikimedia.org/wiki/File:Bang_Saen_Beach_03.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) &nbsp; / &nbsp; [CHAMRAT CHAROENKHET](https://commons.wikimedia.org/wiki/File:View_Bang_Saen_-_panoramio.jpg) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
-
-![Bang Saen Beach Blender study with palm trees, striped parasols and beach road](docs/images/BangSaen.png)
-
-**Bang Saen Beach, Thailand** · 236 m of shoreline · 37 meshes · 56,004 triangles
-
-<sub>Stylized scene built with the <a href="examples/bang_saen.py">included Blender script</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</sub>
-
-
-
-Use this [Agent Skill](real-world-map-builder/SKILL.md) or the Python CLI to turn OpenStreetMap data, overlapping photos and video frames into editable 3D assets. Keep the original geometry in Blender and export a lighter FBX for a game editor such as Roblox Studio.
-
-The beach example follows the approximate shoreline, promenade and road alignment. The buildings, palms, kiosks, colors and seating are illustrative. For a closer match to a specific site, supply calibrated photos and measured dimensions.
 
 ## Quick start
 
@@ -167,8 +141,6 @@ For GUI agents, set `RWM_HOME` and PATH in the agent environment or use [local c
 
 ### Rebuild Bang Saen Beach
 
-![Street-level render of the promenade and umbrellas](docs/images/Promenade.png)
-
 Run this standalone Blender example from the repository root. It uses a fixed, simplified layout derived from OpenStreetMap and a seeded prop generator. It runs offline. The generic build command produces the base map only.
 
 ~~~powershell
@@ -179,11 +151,9 @@ Use a new output directory. Open `BangSaen.blend` or `BangSaen.fbx` and inspect 
 
 ### Build a Barcelona district
 
-![Blender render of a Barcelona district with tree-lined streets, courtyards and extruded buildings](docs/images/district.png)
-
 **Barcelona, Spain** · 240 × 240 m · 50 building meshes · 106 mapped trees · 7,820 triangles
 
-<sub>Blender presentation render with custom lighting and materials. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</sub>
+<sub>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</sub>
 
 The builder inferred 39 heights from floor counts and used a default height for 11 others.
 
@@ -196,13 +166,7 @@ The third argument is **half the side length in metres**. Open `Map.blend` and u
 
 ### Check a facade from a new angle
 
-| Synthetic reference | Blender render after fitting |
-|:---:|:---:|
-| ![Synthetic building reference](real-world-map-builder/references/ref0.png) | ![Rendered two-storey facade with fitted texture](docs/images/facade.png) |
-
-The demo uses two cameras for fitting and reserves a third for validation. Below, the reference, unlit render and error map share the same viewpoint. Brighter edges show where the projection still differs.
-
-![Held-out camera view, fitted result and pixel difference heatmap](docs/images/validation.png)
+The demo fits the facade using two camera views. A third view checks the result against a reference. Bright edges in the error map show where the projection differs.
 
 [Camera and landmark guide](real-world-map-builder/references/multiview.md) · [Example JSON](real-world-map-builder/references/example.json)
 

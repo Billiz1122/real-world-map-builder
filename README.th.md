@@ -22,18 +22,15 @@ npx skills add Billiz1122/real-world-map-builder --skill real-world-map-builder
 
 ## ป้ายวงเวียนหาดบางแสน · V4.3
 
-[ภาพถ่ายจาก SSC Thailand](https://sscthailand.org/assets/sscprogram/sssc/img/2022/main07.jpg) · [Street View ด้านหน้า](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=13.28394%2C100.915847&heading=232&pitch=5&fov=65) · [Street View ด้านหลัง](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=13.283678%2C100.915531&heading=57&pitch=4&fov=32) · [ตำแหน่งวงเวียน](https://www.openstreetmap.org/node/6283064564)
+![ป้ายต้อนรับหาดบางแสน ตัวอักษรไทยสีทองและขอบม้วน](docs/images/sign43/V43-Angle.webp)
 
-งานนี้ใช้ Agent ปรับโมเดลเดิมใน Blender ลองเทียบขอบม้วนสีขาวคาดทอง รอยต่อแผ่นป้าย และขั้นบันไดด้านหน้า แล้วดูตราพังงาเรือด้านหลัง
-
-| รุ่นก่อน | V4.3 High |
+| ด้านหน้า | ด้านหลัง |
 |:---:|:---:|
-| <img src="docs/images/sign43/Old-Front.webp" width="460" alt="รุ่นก่อน · ด้านหน้า"> | <img src="docs/images/sign43/V43-Front.webp" width="460" alt="V4.3 · ด้านหน้า"> |
-| <img src="docs/images/sign43/Old-Rear.webp" width="460" alt="รุ่นก่อน · ด้านหลัง"> | <img src="docs/images/sign43/V43-Rear.webp" width="460" alt="V4.3 · ด้านหลัง"> |
+| ![ด้านหน้า](docs/images/sign43/V43-Front.webp) | ![ด้านหลัง](docs/images/sign43/V43-Rear.webp) |
 
-**[ดูภาพเทียบครบ 11 มุม รวมภาพระยะใกล้](docs/bang-saen-sign.md)**
+**[ดูภาพเรนเดอร์ครบ 11 มุม](docs/bang-saen-sign.md)** · [ภาพถ่ายจาก SSC Thailand](https://sscthailand.org/assets/sscprogram/sssc/img/2022/main07.jpg) · [Street View ด้านหน้า](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=13.28394%2C100.915847&heading=232&pitch=5&fov=65) · [Street View ด้านหลัง](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=13.283678%2C100.915531&heading=57&pitch=4&fov=32) · [ตำแหน่งวงเวียน](https://www.openstreetmap.org/node/6283064564)
 
-ทั้งสองคอลัมน์เป็นภาพเรนเดอร์ที่ใช้กล้องและแสงเดียวกัน ภาพ Street View ด้านหน้าและหลังใช้ยืนยันสถานที่ ขนาด ตัวอักษร ลวดลาย และส่วนที่ถูกบังยังเป็นค่าประมาณ คำสั่ง build สร้างผังตั้งต้น ส่วนรายละเอียดป้ายเป็นงานปั้นเพิ่มเติมเฉพาะจุด
+หลังตรวจตำแหน่งจากด้านหน้าและด้านหลัง Agent ปั้นตัวอักษร ขอบม้วน และตราพังงาเรือเพิ่มใน Blender คำสั่ง build สร้างผังตั้งต้น ขนาดและส่วนที่มองไม่เห็นยังเป็นค่าประมาณ
 
 **ผลตรวจเมื่อนำ FBX กลับเข้า Blender** · รุ่นเต็มมี 66 เมช รวม 186,530 สามเหลี่ยม รุ่นสำหรับ Roblox ลดเหลือ 148,592 สามเหลี่ยม พร้อมฝังเท็กซ์เจอร์สีขนาด 2048 × 2048 พิกเซล ยังไม่ได้ทดสอบประสิทธิภาพใน Roblox Studio
 
@@ -53,17 +50,6 @@ python real-world-map-builder/scripts/streetview.py 13.28394 100.915847 --headin
 ~~~
 
 </details>
-
-## หาดบางแสน · ภาพจริงเทียบกับโมเดล
-
-| BEFORE · ภาพถ่ายจริง | AFTER · โมเดล Blender |
-|:---:|:---:|
-| <img src="docs/images/BangSaen-Photo.jpg" alt="Bang Saen beach umbrellas, real photo" width="460"> | <img src="docs/images/Beach-After.png" alt="Bang Saen umbrellas, Blender render" width="460"> |
-| <img src="docs/images/Walk-Photo.jpg" alt="Bang Saen palm promenade, real photo" width="460"> | <img src="docs/images/Walk-After.png" alt="Bang Saen promenade, Blender render" width="460"> |
-
-ภาพซ้ายใช้เทียบกับฉากจำลองที่สร้างไว้แล้ว ตำแหน่งกล้อง สี และจำนวนร่มต่างกัน ตัวอย่างนี้สร้างจากผัง OpenStreetMap และสคริปต์ Blender
-
-[Slyronit](https://commons.wikimedia.org/wiki/File:Bang_Saen_Beach_03.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) &nbsp; / &nbsp; [CHAMRAT CHAROENKHET](https://commons.wikimedia.org/wiki/File:View_Bang_Saen_-_panoramio.jpg) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 
 ## ติดตั้งอัตโนมัติบน Windows x64
 
@@ -96,11 +82,7 @@ codex plugin add real-world-map-builder@billiz-maps
 
 ## หาดบางแสน ชลบุรี
 
-![ภาพมุมสูงของตัวอย่างหาดบางแสน](docs/images/BangSaen.png)
-
 พื้นที่จำลอง 236 × 190 เมตร รวม 37 ชิ้น 56,004 สามเหลี่ยม แนวชายฝั่ง ทางเดิน และถนนอิงข้อมูล © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) อาคาร ร่ม ต้นมะพร้าว และสีเป็นงานออกแบบประกอบฉาก
-
-![มุมมองจากชายหาด](docs/images/Promenade.png)
 
 หลังตั้งค่า Blender ตามคู่มือด้านล่าง ใช้คำสั่งนี้จากโฟลเดอร์หลักของรีโปเพื่อสร้างตัวอย่าง พร้อมไฟล์ Blender, FBX และภาพสี่มุม เลือกโฟลเดอร์ปลายทางใหม่ทุกครั้ง ตัวอย่างนี้ใช้สคริปต์เฉพาะที่ทำงานออฟไลน์ได้
 
@@ -109,8 +91,6 @@ codex plugin add real-world-map-builder@billiz-maps
 ~~~
 
 ## ตัวอย่างจากคำสั่ง build
-
-![ตัวอย่างโมเดลย่านบาร์เซโลนาที่สร้างจากข้อมูลแผนที่](docs/images/district.png)
 
 พื้นที่ 240 × 240 เมตร มีโมเดลอาคาร 50 ชิ้น ต้นไม้ 106 ต้น รวม 7,820 สามเหลี่ยม ใช้สีและแสงสำหรับภาพนำเสนอ ความสูงอาคารประเมินจากจำนวนชั้น 39 หลัง อีก 11 หลังใช้ค่าเริ่มต้น ข้อมูลแผนที่ © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
 
@@ -142,8 +122,6 @@ $cli = (Resolve-Path "real-world-map-builder/scripts/rwm.py").Path
 ~~~
 
 เปิด `work/demo/Editable.blend` เพื่อแก้ไข หรือ `Game.fbx` เพื่อนำเข้าเกม ตัวอย่างนี้ใช้ภาพจำลอง 2 มุมในการสร้าง และอีก 1 มุมในการตรวจสอบ
-
-![ภาพอ้างอิง ผลเรนเดอร์ และภาพไฮไลต์จุดที่ต่าง](docs/images/validation.png)
 
 ## ติดตั้งให้ AI Agent เฉพาะโปรเจกต์ด้วยตนเอง
 
