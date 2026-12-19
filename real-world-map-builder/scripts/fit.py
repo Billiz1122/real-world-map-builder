@@ -20,6 +20,9 @@ out.mkdir(parents=True, exist_ok=True)
 if any(out.iterdir()):
     p.error("Choose a fresh output directory")
 job = json.loads(a.job.read_text(encoding="utf-8-sig"))
+import provenance
+provenance.carry([(root / v["image"]).resolve() for v in job["views"]], out, ["analysis", "texture"])
+
 for key in ("pixels_per_m", "face_limit", "passes", "texture_passes"):
     job.setdefault(key, getattr(q, key))
 
@@ -109,6 +112,12 @@ for v in job["views"]:
         )
     )
 train = [i for i, v in enumerate(views) if not v["hold"]]
+for v in views:
+    if v["hold"] and any(
+        np.linalg.norm(np.subtract(v["eye"], views[i]["eye"])) < 1e-5
+        or np.array_equal(v["img"], views[i]["img"]) for i in train
+    ):
+        raise ValueError("Use an independent camera and photo for validation")
 if len({tuple(views[i]["eye"]) for i in train}) < 2:
     raise ValueError("Need two distinct fitting cameras")
 
@@ -482,8 +491,8 @@ if a.quality == "high":
                 + ", ".join(missing)
                 + ". Verify visibility, material and occlusion."
             )
-    if len(train) < 2:
-        findings.append("Only one training view. Check depth and hidden details.")
+    if len(train) < 3:
+        findings.append("Only two training views. Check depth and hidden details.")
 
 for name, part in report.items():
     for side, details in part.get("textures", {}).items():

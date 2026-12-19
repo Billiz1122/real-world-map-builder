@@ -90,7 +90,7 @@ def request(params, metadata):
         time.sleep(0.4)
 
 
-def inspect_view(lat, lon, heading, pitch=0, fov=70, max_distance=25, view=False):
+def inspect_view(lat, lon, heading, pitch=0, fov=70, max_distance=25, view=False, *, include_position=False):
     link(lat, lon, heading, pitch, fov)
     if not 0 < max_distance <= 50:
         raise ValueError("max distance must be in (0,50]")
@@ -145,6 +145,8 @@ def inspect_view(lat, lon, heading, pitch=0, fov=70, max_distance=25, view=False
         copyright=m.get("copyright"),
         subject_verified=False,
     )
+    if include_position:
+        meta["position"] = (a, b)
     if not view:
         return meta, None
     return meta, request(

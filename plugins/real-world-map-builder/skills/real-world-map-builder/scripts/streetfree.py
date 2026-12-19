@@ -11,6 +11,9 @@ def fetch(url, photo=False):
     u = urlsplit(url)
     if u.scheme != "https" or u.netloc not in (
         "api.panoramax.xyz",
+        "commons.wikimedia.org",
+        "upload.wikimedia.org",
+        "thumb.wikimedia.org",
         "panoramax.openstreetmap.fr",
         "panoramax.ign.fr",
         "panoramax.mapcomplete.org",
@@ -19,7 +22,7 @@ def fetch(url, photo=False):
     req = Request(
         url,
         headers={
-            "User-Agent": "RealWorldMapBuilder/4.1 (+https://github.com/Billiz1122/real-world-map-builder)"
+            "User-Agent": "RealWorldMapBuilder/4.4 (+https://github.com/Billiz1122/real-world-map-builder)"
         },
     )
     with build_opener(NoRedirect()).open(req, timeout=12) as r:
@@ -37,7 +40,7 @@ def fetch(url, photo=False):
         return json.loads(body)
 
 
-def query(lat, lon, heading=0, pitch=0, fov=70, radius=100, save=None):
+def query(lat, lon, heading=0, pitch=0, fov=70, radius=100, save=None, *, bounds_override=None):
     url = link(lat, lon, heading, pitch, fov)
     if not 1 <= radius <= 1000:
         raise ValueError("Invalid radius")
@@ -57,6 +60,7 @@ def query(lat, lon, heading=0, pitch=0, fov=70, radius=100, save=None):
         min(180, lon + dx),
         min(90, lat + dy),
     )
+    bounds = bounds_override or bounds
     api = "https://api.panoramax.xyz/api/search?" + urlencode(
         dict(bbox=",".join(map(str, bounds)), limit=50)
     )
@@ -64,6 +68,7 @@ def query(lat, lon, heading=0, pitch=0, fov=70, radius=100, save=None):
         items = fetch(api)["features"]
         if not isinstance(items, list):
             raise ValueError
+        result["page_size"] = len(items)
         for feat in items:
             a, b = feat["geometry"]["coordinates"][:2]
             d = math.hypot((a - lon) * math.cos(math.radians(lat)), b - lat) * 111195
@@ -74,6 +79,8 @@ def query(lat, lon, heading=0, pitch=0, fov=70, radius=100, save=None):
             result["photos"].append(
                 dict(
                     id=feat["id"],
+                    lat=b, lon=a,
+                    fov=(p.get("pers:interior_orientation") or {}).get("field_of_view"),
                     meters=round(d, 2),
                     date=p.get("datetime"),
                     heading=p.get("view:azimuth"),

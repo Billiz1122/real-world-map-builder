@@ -196,7 +196,7 @@ def main():
     py = Path(cfg.get("python", default_py))
     if a.run is not None:
         args = a.run or ["doctor"]
-        if args[0] in ("streetfree", "streetview", "--help", "-h"):
+        if args[0] in ("streetfree", "streetshots", "streetview", "--help", "-h"):
             return subprocess.call([sys.executable, str(scripts / "rwm.py"), *args])
         if (
             py.is_file()

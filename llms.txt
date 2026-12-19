@@ -6,7 +6,7 @@
 
 - [Skill definition](https://github.com/Billiz1122/real-world-map-builder/blob/main/real-world-map-builder/SKILL.md) – Generate a base map from coordinates, refine facades with calibrated photographs and export FBX.
 - [Installation](https://github.com/Billiz1122/real-world-map-builder/blob/main/docs/install.md) – Codex plugin, Windows setup and standalone skills for Claude Code, GitHub Copilot and Codex.
-- [Street references](https://github.com/Billiz1122/real-world-map-builder/blob/main/real-world-map-builder/references/street.md) – Search Panoramax or render views from licensed local 360 photos. Google Street View links are for viewing only.
+- [Street references](https://github.com/Billiz1122/real-world-map-builder/blob/main/real-world-map-builder/references/street.md) – V4.4 views searches Panoramax and Wikimedia Commons. Review before select. Use camera offline for local 360 photos, then fit calibrated images or scan overlapping views.
 - [Examples](https://github.com/Billiz1122/real-world-map-builder#examples) – Bang Saen beach and Barcelona. Approximate geometry requires review.
 - [Thai guide](https://github.com/Billiz1122/real-world-map-builder/blob/main/README.th.md) – วิธีติดตั้งและตัวอย่างเปรียบเทียบกับสถานที่จริง
 
@@ -15,3 +15,5 @@
 npx skills add Billiz1122/real-world-map-builder --skill real-world-map-builder
 
 For the Codex plugin, add the Billiz1122/real-world-map-builder marketplace and select real-world-map-builder@billiz-maps.
+
+- [City reconstruction](https://github.com/Billiz1122/real-world-map-builder/blob/main/real-world-map-builder/references/city.md) – Resume tiles, fit buildings against photos and assemble a linked City.blend.

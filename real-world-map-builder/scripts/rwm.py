@@ -99,6 +99,8 @@ def scan(args):
     quality.record(
         out, a.quality, size=a.size, views=q.views, texture=q.texture, level=q.level
     )
+    import provenance
+    provenance.carry(files, out, ["analysis", "photogrammetry", "texture"])
     t = str(a.threads)
     sz = str(a.size)
 
@@ -258,7 +260,7 @@ def scan(args):
 def main():
     if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
         print(
-            "rwm.py quality | doctor | streetfree | streetview | pano-local | scan | assemble | shape | paint | build | capture | fit  [args]"
+            "rwm.py quality | doctor | views | city | survey | camera | select | streetfree | streetshots | streetview | pano-local | scan | assemble | shape | paint | build | capture | fit  [args]"
         )
         return
     mode, *args = sys.argv[1:]
@@ -267,6 +269,22 @@ def main():
         quality.add(parser)
         print(json.dumps(quality.describe(parser.parse_args(args).quality), indent=2))
         return
+    if mode in ("views", "select"):
+        import multiview
+
+        sys.exit(multiview.main(mode, args))
+    if mode == "survey":
+        import survey
+
+        sys.exit(survey.main(args))
+    if mode == "camera":
+        import camera
+
+        sys.exit(camera.main(args))
+    if mode == "streetshots":
+        import streetshots
+
+        sys.exit(streetshots.main(args))
     if mode == "streetfree":
         import streetfree
 
@@ -367,10 +385,10 @@ def main():
                 [tool("python"), "-u", here / "generate.py", mode, root, *args],
                 check=True,
             )
-    elif mode in ("build", "fit", "capture"):
+    elif mode in ("city", "build", "fit", "capture"):
         if mode != "capture" and "--blender" not in args and tool("blender"):
             args += ["--blender", tool("blender")]
-        subprocess.run([sys.executable, here / (mode + ".py"), *args], check=True)
+        sys.exit(subprocess.call([sys.executable, here / (mode + ".py"), *args]))
     else:
         sys.exit("Unknown command")
 

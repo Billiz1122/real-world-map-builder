@@ -12,7 +12,29 @@ npx skills add Billiz1122/real-world-map-builder --skill real-world-map-builder
 
 [Codex plugin](docs/install.md#codex-via-github) · [SKILL.md](real-world-map-builder/SKILL.md) · [Agent guide](llms.txt)
 
-**V4.3 เลือกคุณภาพสูงอัตโนมัติ** สั่ง “ปั้นโมเดลจุดนี้ให้หน่อย” พร้อมพิกัดได้เลย ระบุ “คุณภาพกลาง” หรือ “คุณภาพต่ำ” เฉพาะเมื่อต้องการลดรายละเอียด โปรแกรมสร้างผังตั้งต้นจาก OSM แล้ว Agent ต้องเก็บรายละเอียดต่อจากภาพที่มี พร้อมบอกส่วนที่ตรวจไม่ได้ [วิธีตรวจรายละเอียด](real-world-map-builder/references/detail.md)
+**V4.4 เลือกคุณภาพสูงอัตโนมัติ** สั่ง “ปั้นโมเดลจุดนี้ให้หน่อย” พร้อมพิกัดได้เลย ระบุ “คุณภาพกลาง” หรือ “คุณภาพต่ำ” เฉพาะเมื่อต้องการลดรายละเอียด โปรแกรมสร้างผังตั้งต้นจาก OSM แล้ว Agent ต้องเก็บรายละเอียดต่อจากภาพที่มี พร้อมบอกส่วนที่ตรวจไม่ได้ [วิธีตรวจรายละเอียด](real-world-map-builder/references/detail.md)
+
+**V4.4 · ค้นภาพถนนหลายมุม** — Agent ค้น Panoramax และ Wikimedia Commons เบื้องหลังฟรี คัดภาพที่เห็นจุดเดียวกัน แล้วเทียบแก้รูปทรงและ Texture เมื่อมีข้อมูลกล้องและจุดอ้างอิง หรือส่งภาพซ้อนกันเข้า COLMAP และ OpenMVS
+
+[คู่มือภาพหลายมุม](real-world-map-builder/references/street.md) · ใช้กล้องออฟไลน์ถ่ายจากไฟล์ 360° ของคุณได้โดยไม่ต่อเน็ต การค้นภาพออนไลน์ฟรีไม่ต้องใช้คีย์ ส่วน Google Street View เป็นตัวเลือกแยก ลิงก์แผนที่อย่างเดียวไม่มีไฟล์ภาพสำหรับปั้นโมเดล
+
+~~~sh
+python real-world-map-builder/scripts/rwm.py views 13.2837971 100.9156841 work/photos --radius 200
+~~~
+
+สำรวจตามพิกัดและรัศมีที่ผู้ใช้กำหนด แต่ละพาโนรามาที่ใช้ได้ให้ภาพสูงสุด 24 มุม พร้อมวันที่และดัชนี CSV แผน Google Maps แยกลิงก์ที่ยังไม่ได้ตรวจออกจากภาพจริง
+
+~~~sh
+python real-world-map-builder/scripts/rwm.py survey LAT LON work/survey --radius 200 --osm --open-panos
+~~~
+
+### ปั้นเมืองใน Blender
+
+[วิธีสร้างทั้งเมือง](real-world-map-builder/references/city.md) · แบ่งเมืองเป็นโซน ทำต่อจากจุดเดิมได้ และรวมใน City.blend มีรายการภาพให้ตรวจรายอาคาร เมื่อเตรียมจุดอ้างอิงและข้อมูลกล้องแล้ว ระบบปรับรูปทรงและ Texture ซ้ำและแทนที่อาคารเดิม รายละเอียดที่ทำได้ขึ้นอยู่กับภาพที่มีและการตรวจแต่ละจุด
+
+~~~sh
+python real-world-map-builder/scripts/rwm.py city LAT LON work/city --source work/area.json --cols 10 --rows 8 --half 150 --limit 4 --open-panos
+~~~
 
 | Quality | Scan px | Texture px/m | Auto views per face | Texture corrections |
 |---|---:|---:|---:|---:|

@@ -16,7 +16,29 @@ npx skills add Billiz1122/real-world-map-builder --skill real-world-map-builder
 
 [Codex plugin](docs/install.md#codex-via-github) · [SKILL.md](real-world-map-builder/SKILL.md) · [Agent guide](llms.txt)
 
-**V4.3 defaults to high detail.** Ask the agent to model a location. Only request medium or low when desired. The build command creates a base map. The agent follows the [detail workflow](real-world-map-builder/references/detail.md) to refine visible features and report evidence gaps.
+**V4.4 defaults to high detail.** Ask the agent to model a location. Only request medium or low when desired. The build command creates a base map. The agent follows the [detail workflow](real-world-map-builder/references/detail.md) to refine visible features and report evidence gaps.
+
+**V4.4 · Street photography** — The agent searches Panoramax and Wikimedia Commons in the background, reviews candidates and selects distinct views. The offline camera aims your own geotagged 360° photos at a target without any network calls. Calibrated views support iterative geometry and texture fitting. Overlapping images can go to COLMAP and OpenMVS.
+
+[Photo workflow](real-world-map-builder/references/street.md) · Open searches need internet and no key. Google Street View is optional and separate. A Maps URL alone supplies no image files. Coverage and reuse rights vary by location.
+
+~~~sh
+python real-world-map-builder/scripts/rwm.py views 13.2837971 100.9156841 work/photos --radius 200
+~~~
+
+Survey any requested center and radius. Each available open panorama produces up to 24 perspectives with dated CSV records. The Google Maps plan lists unverified links.
+
+~~~sh
+python real-world-map-builder/scripts/rwm.py survey LAT LON work/survey --radius 200 --osm --open-panos
+~~~
+
+### City-scale Blender scenes
+
+[City workflow](real-world-map-builder/references/city.md) · Split a city extract into resumable tiles on one metric grid. City.blend links each tile and replaces base buildings with calibrated fits. Each building has a photo review queue. Imagery availability, calibration and visual review determine the final detail.
+
+~~~sh
+python real-world-map-builder/scripts/rwm.py city LAT LON work/city --source work/area.json --cols 10 --rows 8 --half 150 --limit 4 --open-panos
+~~~
 
 | Quality | Scan px | Texture px/m | Auto views per face | Texture corrections |
 |---|---:|---:|---:|---:|

@@ -16,6 +16,7 @@ p.add_argument(
 )
 p.add_argument("--blender", default=shutil.which("blender") or "")
 p.add_argument("--tile", type=int, default=128)
+p.add_argument("--grid-lat", type=float, help="Shared city grid latitude")
 quality.add(p)
 a = p.parse_args()
 q = quality.PRESETS[a.quality]
@@ -42,7 +43,7 @@ import shapely as g
 
 if not hasattr(g, "constrained_delaunay_triangles"):
     p.error("Use Shapely 2.1+ with GEOS 3.10+")
-phi = math.radians(a.lat)
+phi = math.radians(a.lat if a.grid_lat is None else a.grid_lat)
 xunit = 111412.84 * math.cos(phi) - 93.5 * math.cos(3 * phi) + 0.118 * math.cos(5 * phi)
 yunit = 111132.92 - 559.82 * math.cos(2 * phi) + 1.175 * math.cos(4 * phi)
 bbox = ",".join(
@@ -240,7 +241,7 @@ stats["environment"] = district(
     a.quality,
     q.segments,
 )
-if not meshes:
+if not meshes and a.grid_lat is None:
     sys.exit("No usable features. Check location, source and OSM coverage.")
 emit("Ground", bounds, 0)
 stats.update(
