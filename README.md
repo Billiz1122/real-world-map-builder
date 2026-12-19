@@ -16,6 +16,14 @@ npx skills add Billiz1122/real-world-map-builder --skill real-world-map-builder
 
 [Codex plugin](docs/install.md#codex-via-github) · [SKILL.md](real-world-map-builder/SKILL.md) · [Agent guide](llms.txt)
 
+**V4.3 defaults to high detail.** Ask the agent to model a location. Only request medium or low when desired. The build command creates a base map. The agent follows the [detail workflow](real-world-map-builder/references/detail.md) to refine visible features and report evidence gaps.
+
+| Quality | Scan px | Texture px/m | Auto views per face | Texture corrections |
+|---|---:|---:|---:|---:|
+| **high** | 3200 | 128 | 5 | ≤ 5 |
+| --quality medium | 2000 | 64 | 3 | ≤ 2 |
+| --quality low | 1280 | 32 | 2 | ≤ 1 |
+
 ## Bang Saen, Thailand · Before and after
 
 | BEFORE · Real photographs | AFTER · Blender renders |

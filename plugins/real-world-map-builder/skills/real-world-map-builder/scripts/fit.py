@@ -2,6 +2,7 @@
 
 import argparse, json, math, shutil, subprocess, warnings
 from pathlib import Path
+import quality
 import cv2 as cv
 import numpy as np
 from scipy.optimize import least_squares
@@ -10,13 +11,17 @@ p = argparse.ArgumentParser()
 p.add_argument("job", type=Path)
 p.add_argument("out", type=Path)
 p.add_argument("--blender", default=shutil.which("blender") or "")
+quality.add(p)
 a = p.parse_args()
+q = quality.PRESETS[a.quality]
 root = a.job.resolve().parent
 out = a.out.resolve()
 out.mkdir(parents=True, exist_ok=True)
 if any(out.iterdir()):
     p.error("Choose a fresh output directory")
 job = json.loads(a.job.read_text(encoding="utf-8-sig"))
+for key in ("pixels_per_m", "face_limit", "passes", "texture_passes"):
+    job.setdefault(key, getattr(q, key))
 
 
 def read(path, mode=1):
@@ -226,7 +231,7 @@ for name, obj in job.get("parts", {}).items():
                 if coverage < 0.15:
                     continue
                 ranked.append((coverage * cosine * np.sqrt(area), i))
-            ids = [i for _, i in sorted(ranked, reverse=True)[:3]]
+            ids = [i for _, i in sorted(ranked, reverse=True)[: q.sources]]
         if not ids:
             report[name]["textures"][side] = dict(coverage=0, sources=[])
             continue
@@ -321,7 +326,9 @@ if patches:
             break
         N *= 2
     else:
-        raise ValueError("Split into local jobs or reduce pixels_per_m")
+        raise ValueError(
+            "Split into smaller jobs to keep texture detail within 4096 px"
+        )
     atlas = np.zeros((N, N, 3), np.uint8)
     for part, k, tex, dst, x, y in layout:
         tile = cv.copyMakeBorder(tex, gap, gap, gap, gap, cv.BORDER_REPLICATE)
@@ -449,7 +456,35 @@ for path in best.iterdir():
     json.dumps(dict(train_mae=history, best=best.name), indent=2)
 )
 
+quality.record(
+    out,
+    a.quality,
+    pixels_per_m=job["pixels_per_m"],
+    face_limit=job["face_limit"],
+    passes=min(12, job["passes"]),
+    texture_passes=min(5, job["texture_passes"]),
+    auto_sources=q.sources,
+    rounds=len(history),
+    best=best.name,
+)
 findings = []
+if a.quality == "high":
+    for name, obj in job.get("parts", {}).items():
+        missing = [
+            side
+            for side in ("front", "left", "right", "back", "roof")
+            if side not in obj.get("paint", {})
+        ]
+        if missing:
+            findings.append(
+                name
+                + " lacks photo textures on "
+                + ", ".join(missing)
+                + ". Verify visibility, material and occlusion."
+            )
+    if len(train) < 2:
+        findings.append("Only one training view. Check depth and hidden details.")
+
 for name, part in report.items():
     for side, details in part.get("textures", {}).items():
         if details["coverage"] < 0.95:

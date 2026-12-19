@@ -12,6 +12,14 @@ npx skills add Billiz1122/real-world-map-builder --skill real-world-map-builder
 
 [Codex plugin](docs/install.md#codex-via-github) · [SKILL.md](real-world-map-builder/SKILL.md) · [Agent guide](llms.txt)
 
+**V4.3 เลือกคุณภาพสูงอัตโนมัติ** สั่ง “ปั้นโมเดลจุดนี้ให้หน่อย” พร้อมพิกัดได้เลย ระบุ “คุณภาพกลาง” หรือ “คุณภาพต่ำ” เฉพาะเมื่อต้องการลดรายละเอียด โปรแกรมสร้างผังตั้งต้นจาก OSM แล้ว Agent ต้องเก็บรายละเอียดต่อจากภาพที่มี พร้อมบอกส่วนที่ตรวจไม่ได้ [วิธีตรวจรายละเอียด](real-world-map-builder/references/detail.md)
+
+| Quality | Scan px | Texture px/m | Auto views per face | Texture corrections |
+|---|---:|---:|---:|---:|
+| **high** | 3200 | 128 | 5 | ≤ 5 |
+| --quality medium | 2000 | 64 | 3 | ≤ 2 |
+| --quality low | 1280 | 32 | 2 | ≤ 1 |
+
 ## หาดบางแสน · ภาพจริงเทียบกับโมเดล
 
 | BEFORE · ภาพถ่ายจริง | AFTER · โมเดล Blender |

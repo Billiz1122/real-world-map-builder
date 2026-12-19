@@ -2,6 +2,7 @@
 
 import argparse, json, math, os, re, shutil, subprocess, sys, time
 from pathlib import Path
+import quality
 from urllib.request import Request, urlopen
 from urllib.parse import urlencode
 
@@ -15,7 +16,9 @@ p.add_argument(
 )
 p.add_argument("--blender", default=shutil.which("blender") or "")
 p.add_argument("--tile", type=int, default=128)
+quality.add(p)
 a = p.parse_args()
+q = quality.PRESETS[a.quality]
 start = time.monotonic()
 r = a.radius
 if not (
@@ -51,7 +54,7 @@ bbox = ",".join(
 cache = out.parent / f"osm3_{a.lat}_{a.lon}_{r}.json"
 source = a.source or cache
 if not a.source and not cache.exists():
-    query = f'[out:json][timeout:45][bbox:{bbox}];(way[building];way[highway];way[leisure~"^(park|garden)$"];way[landuse~"^(grass|forest|meadow)$"];way[natural~"^(water|wood|grassland)$"];way[waterway=riverbank];way[amenity=parking];node[natural=tree];);out geom;'
+    query = f'[out:json][timeout:45][bbox:{bbox}];(way[building];way[highway];way[leisure~"^(park|garden)$"];way[landuse~"^(grass|forest|meadow)$"];way[natural~"^(water|wood|grassland)$"];way[waterway=riverbank];way[amenity=parking];node[natural=tree];node[highway=street_lamp];node[amenity~"^(bench|waste_basket)$"];node[barrier=bollard];node[emergency=fire_hydrant];);out geom;'
     req = Request(
         "https://overpass-api.de/api/interpreter",
         urlencode({"data": query}).encode(),
@@ -210,7 +213,9 @@ for el in data["elements"]:
     else:
         stats["skipped"] += 1
 if roads:
-    streets = g.union_all(roads, grid_size=0.01).intersection(bounds).simplify(0.08)
+    streets = (
+        g.union_all(roads, grid_size=0.01).intersection(bounds).simplify(q.tolerance)
+    )
     for x in range(-r, r, a.tile):
         for y in range(-r, r, a.tile):
             box = g.box(x, y, x + a.tile, y + a.tile)
@@ -232,11 +237,15 @@ stats["environment"] = district(
     out,
     a.tile,
     measure,
+    a.quality,
+    q.segments,
 )
 if not meshes:
     sys.exit("No usable features. Check location, source and OSM coverage.")
 emit("Ground", bounds, 0)
 stats.update(
+    quality=a.quality,
+    stage="base_map",
     center=[a.lat, a.lon],
     side_m=2 * r,
     source=source.name,
@@ -261,6 +270,7 @@ subprocess.run(
     check=True,
 )
 tmp.unlink()
+quality.record(out, a.quality, road_tolerance_m=q.tolerance, tree_segments=q.segments)
 stats["fbx_roundtrip"] = True
 stats["elapsed_s"] = round(time.monotonic() - start, 2)
 (out / "report.json").write_text(json.dumps(stats, indent=2), encoding="utf8")
@@ -268,4 +278,22 @@ stats["elapsed_s"] = round(time.monotonic() - start, 2)
     "Map data © OpenStreetMap contributors | https://www.openstreetmap.org/copyright | ODbL 1.0\n",
     encoding="utf8",
 )
+if a.quality == "high":
+    (out / "DETAILS.md").write_text(
+        """# High detail review
+
+Base map only. Record each visible item, source, modeled state and gaps before final delivery.
+
+| Review | Evidence | Status |
+| --- | --- | --- |
+| Actual subject, dimensions and footprint | | Pending |
+| Front, side, rear, roof and support geometry | | Pending |
+| Doors, windows, signs, lettering, ornaments | | Pending |
+| Materials, UV seams, weathering and color | | Pending |
+| Terrain, markings, street fixtures and vegetation | | Pending |
+| Reference views, holdout and remaining gaps | | Pending |
+| Optimized copy, scale and visual comparison | | Pending |
+""",
+        encoding="utf8",
+    )
 print(stats)

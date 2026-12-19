@@ -2,6 +2,7 @@
 
 import argparse, json, math
 from pathlib import Path
+import quality
 import cv2, numpy as np
 
 
@@ -42,8 +43,12 @@ def main(args=None):
     p.add_argument("--headings", type=float, nargs="+", required=True)
     p.add_argument("--pitch", type=float, default=0)
     p.add_argument("--fov", type=float, default=75)
-    p.add_argument("--size", type=int, default=1024)
+    p.add_argument("--size", type=int)
+    quality.add(p)
     a = p.parse_args(args)
+    q = quality.PRESETS[a.quality]
+    if a.size is None:
+        a.size = q.size
     if not 1 <= len(a.headings) <= 24:
         p.error("Provide 1 to 24 views")
     if not a.input.is_file() or a.output.exists():
@@ -71,7 +76,9 @@ def main(args=None):
             dict(file=name, heading=angle, pitch=a.pitch, hfov=a.fov, size=a.size)
         )
     (a.output / "views.json").write_text(
-        json.dumps(dict(shared_camera_center=True, views=views), indent=2)
+        json.dumps(
+            dict(quality=a.quality, shared_camera_center=True, views=views), indent=2
+        )
     )
     print(json.dumps(dict(status="OK", frames=len(views))))
 

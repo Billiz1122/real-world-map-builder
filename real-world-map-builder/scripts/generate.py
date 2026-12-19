@@ -2,6 +2,7 @@
 
 import argparse, os, sys, time
 from pathlib import Path
+import quality
 
 p = argparse.ArgumentParser()
 p.add_argument("mode", choices=["shape", "paint"])
@@ -12,7 +13,9 @@ p.add_argument("--mesh", type=Path)
 p.add_argument("--resolution", type=int)
 p.add_argument("--steps", type=int, default=5)
 p.add_argument("--seed", type=int, default=1234)
+quality.add(p)
 a = p.parse_args()
+q = quality.PRESETS[a.quality]
 if a.out.exists() or a.out.suffix.lower() != ".glb":
     p.error("Choose a new GLB file")
 if a.resolution is not None and not (
@@ -59,7 +62,7 @@ if a.mode == "shape":
     mesh = pipe(
         image=img,
         num_inference_steps=a.steps,
-        octree_resolution=a.resolution or (256 if free >= 10 * 2**30 else 192),
+        octree_resolution=a.resolution or q.shape,
         num_chunks=6000,
         generator=torch.manual_seed(a.seed),
         output_type="trimesh",
@@ -67,7 +70,9 @@ if a.mode == "shape":
 else:
     from paint_adapter import paint
 
-    mesh = paint(models, img, trimesh.load(a.mesh, force="mesh"), a.resolution or 1024)
+    mesh = paint(
+        models, img, trimesh.load(a.mesh, force="mesh"), a.resolution or q.paint
+    )
 if not isinstance(mesh, trimesh.Trimesh) or len(mesh.faces) == 0:
     sys.exit("No surface reconstructed")
 mesh.export(str(a.out))

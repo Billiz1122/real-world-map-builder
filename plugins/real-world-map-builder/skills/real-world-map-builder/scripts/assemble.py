@@ -15,8 +15,9 @@ p.add_argument(
     help="Measured full X span in meters after import",
 )
 p.add_argument(
-    "--budget", type=int, default=0, help="Optional approximate triangle target"
+    "--budget", type=int, default=None, help="Optional approximate triangle target"
 )
+p.add_argument("--quality", choices=("high", "medium", "low"), default="high")
 a = p.parse_args(sys.argv[sys.argv.index("--") + 1 :])
 if not bpy.app.background or not a.width > 0 or not math.isfinite(a.width):
     p.error("Invalid import")
@@ -65,6 +66,12 @@ normalize()
 bpy.ops.file.pack_all()
 bpy.ops.wm.save_as_mainfile(filepath=str(out / "Editable.blend"))
 before = len(obj.data.loop_triangles)
+if a.budget is None:
+    a.budget = {
+        "high": 0,
+        "medium": max(1000, before // 2),
+        "low": max(500, before // 5),
+    }[a.quality]
 if 0 < a.budget < before:
     mod = obj.modifiers.new("Simplify", "DECIMATE")
     mod.ratio = a.budget / before
@@ -91,6 +98,7 @@ bpy.context.view_layer.update()
 o = next(o for o in bpy.context.scene.objects if o.type == "MESH")
 assert abs(o.dimensions.x - a.width) < 0.005 and (not uv or o.data.uv_layers)
 report = dict(
+    quality=a.quality,
     width_m=a.width,
     source_triangles=before,
     game_triangles=after,

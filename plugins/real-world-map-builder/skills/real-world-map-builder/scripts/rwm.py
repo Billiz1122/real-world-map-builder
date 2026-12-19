@@ -2,6 +2,7 @@
 
 import argparse, sys, os, shutil, subprocess, json, platform
 from pathlib import Path
+import quality
 
 here = Path(__file__).resolve().parent
 settings = Path(
@@ -49,7 +50,7 @@ def profile():
     return dict(
         threads=max(1, min(12, cpu - 2, gb // 4)),
         ram_gb=gb,
-        max_side=2000 if gb >= 24 else 1280,
+        max_side=quality.PRESETS["high"].scan,
     )
 
 
@@ -58,11 +59,15 @@ def scan(args):
     p.add_argument("images", type=Path)
     p.add_argument("out", type=Path)
     p.add_argument("--threads", type=int, default=profile()["threads"])
-    p.add_argument("--size", type=int, default=profile()["max_side"])
+    p.add_argument("--size", type=int)
     p.add_argument("--ordered", action="store_true")
     p.add_argument("--single-camera", action="store_true")
     p.add_argument("--resume", action="store_true")
+    quality.add(p)
     a = p.parse_args(args)
+    q = quality.PRESETS[a.quality]
+    if a.size is None:
+        a.size = q.scan
     if not (1 <= a.threads <= 128 and 480 <= a.size <= 8192):
         p.error("Threads 1..128, image side 480..8192")
     images = a.images.resolve()
@@ -84,12 +89,16 @@ def scan(args):
         a.size,
         a.ordered,
         a.single_camera,
+        a.quality,
     ]
     if any(out.iterdir()) and not (a.resume and rec.exists()):
         p.error("Use a new directory or --resume")
     state = json.loads(rec.read_text()) if rec.exists() else dict(key=key, done=[])
     if key != state["key"]:
         p.error("Inputs or settings changed. Start a new scan.")
+    quality.record(
+        out, a.quality, size=a.size, views=q.views, texture=q.texture, level=q.level
+    )
     t = str(a.threads)
     sz = str(a.size)
 
@@ -199,13 +208,13 @@ def scan(args):
         "-o",
         "dense.mvs",
         "--resolution-level",
-        "1",
+        str(q.level),
         "--min-resolution",
         "480",
         "--max-resolution",
         sz,
         "--number-views",
-        "4",
+        str(q.views),
         *opts
     )
     run(
@@ -229,7 +238,7 @@ def scan(args):
         "--export-type",
         "obj",
         "--max-texture-size",
-        "4096",
+        str(q.texture),
         *opts
     )
     if not (out / "scan.obj").is_file():
@@ -249,18 +258,26 @@ def scan(args):
 def main():
     if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
         print(
-            "rwm.py doctor | streetfree | streetview | pano-local | scan | assemble | shape | paint | build | capture | fit  [args]"
+            "rwm.py quality | doctor | streetfree | streetview | pano-local | scan | assemble | shape | paint | build | capture | fit  [args]"
         )
         return
     mode, *args = sys.argv[1:]
+    if mode == "quality":
+        parser = argparse.ArgumentParser()
+        quality.add(parser)
+        print(json.dumps(quality.describe(parser.parse_args(args).quality), indent=2))
+        return
     if mode == "streetfree":
         import streetfree
+
         sys.exit(streetfree.main(args))
     if mode == "streetview":
         import streetview
+
         sys.exit(streetview.main(args))
     if mode == "pano-local":
         import pano_local
+
         return pano_local.main(args)
     if mode == "doctor":
         tools = {
@@ -276,6 +293,7 @@ def main():
             ]
         }
         info = dict(
+            default_quality="high",
             host=platform.system(),
             profile=profile(),
             tools=tools,

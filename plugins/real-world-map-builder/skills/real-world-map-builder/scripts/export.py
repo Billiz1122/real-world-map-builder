@@ -11,6 +11,11 @@ scene.unit_settings.system = "METRIC"
 scene.unit_settings.scale_length = 1
 groups = {}
 for key, rgb in {
+    "Metal": (0.11, 0.14, 0.16),
+    "Steel": (0.41, 0.43, 0.46),
+    "Timber": (0.43, 0.21, 0.085),
+    "Lens": (1, 0.93, 0.69),
+    "Hydrant": (0.76, 0.055, 0.033),
     "Park": (0.18, 0.39, 0.14),
     "Water": (0.06, 0.29, 0.48),
     "Plaza": (0.52, 0.49, 0.45),

@@ -2,6 +2,7 @@
 
 import argparse, hashlib, json, math
 from pathlib import Path
+import quality
 import cv2 as cv
 import numpy as np
 
@@ -9,11 +10,17 @@ p = argparse.ArgumentParser(description=__doc__)
 p.add_argument("project", type=Path)
 p.add_argument("building")
 p.add_argument("source", type=Path)
-p.add_argument("--seconds", type=float, default=1)
+p.add_argument("--seconds", type=float)
 p.add_argument("--sharp", type=float, default=35)
 p.add_argument("--duplicate", type=float, default=3)
-p.add_argument("--limit", type=int, default=80)
+p.add_argument("--limit", type=int)
+quality.add(p)
 a = p.parse_args()
+q = quality.PRESETS[a.quality]
+if a.seconds is None:
+    a.seconds = q.seconds
+if a.limit is None:
+    a.limit = q.limit
 if not (0.1 <= a.seconds <= 600 and 1 <= a.limit <= 500):
     p.error("Check sampling interval and limit")
 project = a.project.resolve()
@@ -50,6 +57,7 @@ key = hashlib.sha256(
         [
             digest(Path(__file__)),
             [(f.name, digest(f)) for f in files],
+            a.quality,
             a.seconds,
             a.sharp,
             a.duplicate,
@@ -159,7 +167,14 @@ if not log.exists():
         )
     log.write_text(
         json.dumps(
-            dict(selected=len(seen), frames=[row for row, _ in candidates]), indent=2
+            dict(
+                quality=a.quality,
+                seconds=a.seconds,
+                limit=a.limit,
+                selected=len(seen),
+                frames=[row for row, _ in candidates],
+            ),
+            indent=2,
         ),
         encoding="utf8",
     )

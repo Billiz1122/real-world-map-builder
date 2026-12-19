@@ -18,6 +18,8 @@ def district(
     out,
     tile,
     measure,
+    level="high",
+    segments=12,
 ):
     lat, lon = origin
     sx, sy = scale
@@ -69,12 +71,17 @@ def district(
         if key == "Water":
             obstacles = obstacles.union(shape)
     batches = {}
+    from details import fixtures
+
+    summary["fixture_proxies"] = fixtures(
+        nodes, xy, bounds, batches, tile, measure, level
+    )
     count = 0
     for x, y, h in trees:
         if obstacles.intersects(g.Point(x, y)):
             continue
         count += 1
-        # Two five-sided low-poly shapes, grouped by material and tile.
+        # Tree proxies, grouped by material and tile.
         for key, rings in (
             ("Trunk", [(0, 0.025), (0.6, 0.02)]),
             ("Crown", [(0.34, 0.19), (0.64, 0.29), (0.94, 0.11)]),
@@ -84,18 +91,18 @@ def district(
             )
             start = len(verts)
             for z, r in rings:
-                for i in range(5):
-                    t = i * math.tau / 5
+                for i in range(segments):
+                    t = i * math.tau / segments
                     verts.append(
                         (x + h * r * math.cos(t), y + h * r * math.sin(t), z * h)
                     )
             for j in range(len(rings) - 1):
-                k = start + 5 * j
-                for i in range(5):
-                    a, b = k + i, k + (i + 1) % 5
-                    faces.append([a, b, b + 5, a + 5])
-            faces.append(list(range(len(verts) - 5, len(verts))))
-            faces.append(list(reversed(range(start, start + 5))))
+                k = start + segments * j
+                for i in range(segments):
+                    a, b = k + i, k + (i + 1) % segments
+                    faces.append([a, b, b + segments, a + segments])
+            faces.append(list(range(len(verts) - segments, len(verts))))
+            faces.append(list(reversed(range(start, start + segments))))
     for (key, x, y), (verts, faces) in batches.items():
         meshes.append([f"{key}_{x}_{y}", verts, faces])
     summary["mapped_tree_proxies"] = count
