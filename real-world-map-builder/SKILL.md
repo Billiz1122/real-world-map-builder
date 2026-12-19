@@ -1,9 +1,13 @@
 ---
 name: real-world-map-builder
-description: Default to high detail for “ปั้นโมเดลจุดนี้ให้หน่อย” or “model this place”. Build tiled city-scale scenes (ปั้นทั้งเมือง) and real-world 3D maps for Blender and Roblox Studio from OpenStreetMap (OSM), coordinates, map pins, or licensed photos. Use for a Blender city generator, street scenes, photo-to-3D photogrammetry with COLMAP and OpenMVS, 2D map, satellite and street view fusion, multi-view facade matching, texture projection, mesh optimization, Hunyuan3D props and FBX export. Find free street photos on Panoramax and Wikimedia Commons, aim offline 360 cameras, or use optional Google Street View. สร้างแมพ Roblox จากสถานที่จริง ปั้นเมืองใน Blender จากพิกัดหรือรูปถ่ายหลายมุม เทียบภาพ ปรับโมเดลและพื้นผิว ส่งออก FBX
+description: Default to high detail for “ปั้นโมเดลจุดนี้ให้หน่อย” or “model this place”. Build tiled city-scale scenes (ปั้นทั้งเมือง) and real-world 3D maps for Blender and Roblox Studio from OpenStreetMap (OSM), coordinates, map pins, or licensed photos. Use for a Blender city generator, street scenes, photo-to-3D photogrammetry with COLMAP and OpenMVS, 2D map, satellite and street view fusion, multi-view facade matching, texture projection, game-specific mesh optimization for Roblox, Unity, Unreal and Godot, Hunyuan3D props and FBX export. Find free street photos on Panoramax and Wikimedia Commons, aim offline 360 cameras, or use optional Google Street View. สร้างแมพ Roblox จากสถานที่จริง ปั้นเมืองใน Blender จากพิกัดหรือรูปถ่ายหลายมุม เทียบภาพ ปรับโมเดลและพื้นผิว ส่งออก FBX
 ---
 
-# Real World Map Builder V4.5
+# Real World Map Builder V4.6
+
+## Optimize for the requested game
+
+If the user requests optimization for a game, including “Optimize ให้เข้ากับ Roblox”, follow [target-aware export](references/optimize.md). Select the requested engine and device, apply project-specific budgets when known, run optimize on the completed static scene and compare the result with the high-detail original. Protect important details and preserve the master. Report actual export changes and runtime test status. Leave this extra pass off when unrequested.
 
 ## Combine map, overhead and street observations
 

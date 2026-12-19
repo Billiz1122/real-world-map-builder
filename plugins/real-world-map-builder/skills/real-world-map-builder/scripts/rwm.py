@@ -260,7 +260,7 @@ def scan(args):
 def main():
     if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
         print(
-            "rwm.py quality | doctor | views | city | survey | camera | select | streetfree | streetshots | streetview | pano-local | scan | assemble | shape | paint | build | capture | fit  [args]"
+            "rwm.py quality | doctor | views | city | survey | camera | select | streetfree | streetshots | streetview | pano-local | scan | optimize | assemble | shape | paint | build | capture | fit  [args]"
         )
         return
     mode, *args = sys.argv[1:]
@@ -340,7 +340,7 @@ def main():
         print(json.dumps(info, indent=2))
     elif mode == "scan":
         scan(args)
-    elif mode == "assemble":
+    elif mode in ("assemble", "optimize"):
         if not tool("blender"):
             sys.exit("Configure Blender first")
         subprocess.run(
@@ -352,7 +352,7 @@ def main():
                 "--python-exit-code",
                 "1",
                 "-P",
-                here / "assemble.py",
+                here / (mode + ".py"),
                 "--",
                 *args,
             ],
