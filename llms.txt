@@ -17,3 +17,5 @@ npx skills add Billiz1122/real-world-map-builder --skill real-world-map-builder
 For the Codex plugin, add the Billiz1122/real-world-map-builder marketplace and select real-world-map-builder@billiz-maps.
 
 - [City reconstruction](https://github.com/Billiz1122/real-world-map-builder/blob/main/real-world-map-builder/references/city.md) – Resume tiles, fit buildings against photos and assemble a linked City.blend.
+
+- [Map, satellite and street fusion](https://github.com/Billiz1122/real-world-map-builder/blob/main/real-world-map-builder/references/fusion.md) – Joint footprint, roof and facade fitting with Blender comparison renders.

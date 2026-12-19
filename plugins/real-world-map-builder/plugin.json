@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "real-world-map-builder",
-  "version": "4.4.0",
-  "description": "Generate real-world 3D maps for Blender and Roblox Studio from OpenStreetMap, coordinates and licensed photographs. Match facades across views and export FBX.",
+  "version": "4.5.0",
+  "description": "Generate real-world 3D maps for Blender and Roblox Studio from OpenStreetMap, coordinates and licensed photographs. Combine 2D maps, satellite imagery and street views for iterative Blender fitting and FBX export.",
   "author": {
     "name": "Billiz1122",
     "url": "https://github.com/Billiz1122"

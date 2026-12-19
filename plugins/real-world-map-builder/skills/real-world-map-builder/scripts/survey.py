@@ -40,7 +40,7 @@ def road_data(a, dx, dy):
         url = "https://overpass-api.de/api/interpreter"
         query = f"[out:json][timeout:45];way[highway]({south},{west},{north},{east});out geom;"
         data = urlencode({"data":query}).encode()
-    req = Request(url, data, {"User-Agent":"RealWorldMapBuilder/4.4 (+https://github.com/Billiz1122/real-world-map-builder)"})
+    req = Request(url, data, {"User-Agent":"RealWorldMapBuilder/4.5 (+https://github.com/Billiz1122/real-world-map-builder)"})
     with urlopen(req, timeout=55) as response:
         return json.loads(response.read(32_000_000))
 

@@ -174,8 +174,11 @@ def main():
                 if job.is_file():
                     payload=json.loads(job.read_text(encoding="utf-8-sig"))
                     digest=hashlib.sha256(job.read_bytes())
-                    for v in payload["views"]:
-                        for k in ("image","mask"):
+                    inputs=list(payload["views"])
+                    if "fusion" in payload:
+                        inputs.extend([payload["fusion"]["map"],payload["fusion"]["satellite"]])
+                    for v in inputs:
+                        for k in ("image","mask","district"):
                             if v.get(k):
                                 photo=job.parent/v[k]
                                 digest.update(photo.read_bytes())
@@ -191,6 +194,10 @@ def main():
                     if (dest/"REVIEW.md").is_file():
                         item["status"]="fitted_review_required"
                         replacements[name]=dest.name
+                        if (dest/"fusion.json").exists():
+                            entries=json.loads((dest/"fusion.json").read_text())
+                            item["roof_matches"]=sum(r["roof_used"] for r in entries.values())
+                            item["map_parts"]=len(entries)
                     else:
                         item["status"]="fit_failed"
             queue.append(item)

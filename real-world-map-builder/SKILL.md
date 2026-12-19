@@ -1,9 +1,13 @@
 ---
 name: real-world-map-builder
-description: Default to high detail for “ปั้นโมเดลจุดนี้ให้หน่อย” or “model this place”. Build tiled city-scale scenes (ปั้นทั้งเมือง) and real-world 3D maps for Blender and Roblox Studio from OpenStreetMap (OSM), coordinates, map pins, or licensed photos. Use for a Blender city generator, street scenes, photo-to-3D photogrammetry with COLMAP and OpenMVS, multi-view facade matching, texture projection, mesh optimization, Hunyuan3D props and FBX export. Find free street photos on Panoramax and Wikimedia Commons, aim offline 360 cameras, or use optional Google Street View. สร้างแมพ Roblox จากสถานที่จริง ปั้นเมืองใน Blender จากพิกัดหรือรูปถ่ายหลายมุม เทียบภาพ ปรับโมเดลและพื้นผิว ส่งออก FBX
+description: Default to high detail for “ปั้นโมเดลจุดนี้ให้หน่อย” or “model this place”. Build tiled city-scale scenes (ปั้นทั้งเมือง) and real-world 3D maps for Blender and Roblox Studio from OpenStreetMap (OSM), coordinates, map pins, or licensed photos. Use for a Blender city generator, street scenes, photo-to-3D photogrammetry with COLMAP and OpenMVS, 2D map, satellite and street view fusion, multi-view facade matching, texture projection, mesh optimization, Hunyuan3D props and FBX export. Find free street photos on Panoramax and Wikimedia Commons, aim offline 360 cameras, or use optional Google Street View. สร้างแมพ Roblox จากสถานที่จริง ปั้นเมืองใน Blender จากพิกัดหรือรูปถ่ายหลายมุม เทียบภาพ ปรับโมเดลและพื้นผิว ส่งออก FBX
 ---
 
-# Real World Map Builder V4.4
+# Real World Map Builder V4.5
+
+## Combine map, overhead and street observations
+
+For real places follow [joint analysis](references/fusion.md) by default. Seek all three sources in the background. Verify their location, scale, date and permissions. Prepare fit jobs with fusion bindings when supported. Inspect alignment, compare the Blender renders from above and from the street, correct geometry and textures, and verify on a separate view. If any source is missing, report the gap. No browser, desktop automation or Computer Use.
 
 ## Whole cities and districts
 

@@ -16,9 +16,17 @@ npx skills add Billiz1122/real-world-map-builder --skill real-world-map-builder
 
 [Codex plugin](docs/install.md#codex-via-github) · [SKILL.md](real-world-map-builder/SKILL.md) · [Agent guide](llms.txt)
 
-**V4.4 defaults to high detail.** Ask the agent to model a location. Only request medium or low when desired. The build command creates a base map. The agent follows the [detail workflow](real-world-map-builder/references/detail.md) to refine visible features and report evidence gaps.
+**V4.5 defaults to high detail.** Ask the agent to model a location. Only request medium or low when desired. The build command creates a base map. The agent follows the [detail workflow](real-world-map-builder/references/detail.md) to refine visible features and report evidence gaps.
 
-**V4.4 · Street photography** — The agent searches Panoramax and Wikimedia Commons in the background, reviews candidates and selects distinct views. The offline camera aims your own geotagged 360° photos at a target without any network calls. Calibrated views support iterative geometry and texture fitting. Overlapping images can go to COLMAP and OpenMVS.
+### V4.5 · Map, satellite and street views
+
+The [joint fitting workflow](real-world-map-builder/references/fusion.md) combines 2D footprints, orthorectified roof imagery and calibrated street photos. Blender renders overhead and perspective views, compares the result and keeps the best training round. The agent prepares aligned sources and building correspondences. Real coverage varies. The included demo uses synthetic images.
+
+~~~sh
+python real-world-map-builder/scripts/rwm.py fit real-world-map-builder/references/example45.json work/fusion45
+~~~
+
+**V4.5 · Street photography** — The agent searches Panoramax and Wikimedia Commons in the background, reviews candidates and selects distinct views. The offline camera aims your own geotagged 360° photos at a target without any network calls. Calibrated views support iterative geometry and texture fitting. Overlapping images can go to COLMAP and OpenMVS.
 
 [Photo workflow](real-world-map-builder/references/street.md) · Open searches need internet and no key. Google Street View is optional and separate. A Maps URL alone supplies no image files. Coverage and reuse rights vary by location.
 

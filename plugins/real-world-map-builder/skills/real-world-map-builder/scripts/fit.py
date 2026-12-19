@@ -3,6 +3,7 @@
 import argparse, json, math, shutil, subprocess, warnings
 from pathlib import Path
 import quality
+import fusion
 import cv2 as cv
 import numpy as np
 from scipy.optimize import least_squares
@@ -21,7 +22,12 @@ if any(out.iterdir()):
     p.error("Choose a fresh output directory")
 job = json.loads(a.job.read_text(encoding="utf-8-sig"))
 import provenance
-provenance.carry([(root / v["image"]).resolve() for v in job["views"]], out, ["analysis", "texture"])
+sources = list(job["views"])
+if any("ortho" in v or "registered" in v for v in sources):
+    p.error("Use fusion.satellite for orthographic views")
+if "fusion" in job:
+    sources.append(job["fusion"]["satellite"])
+provenance.carry([(root / v["image"]).resolve() for v in sources], out, ["analysis", "texture"])
 
 for key in ("pixels_per_m", "face_limit", "passes", "texture_passes"):
     job.setdefault(key, getattr(q, key))
@@ -67,13 +73,20 @@ sides = dict(
     roof=[4, 5, 6, 7],
     base=[3, 2, 1, 0],
 )
+constraints = fusion.prepare(job, root, read, corners, out) if "fusion" in job else {}
 views = []
 for v in job["views"]:
-    img = read(v["image"])
+    img = v["registered"] if "registered" in v else read(v["image"])
     h, w = img.shape[:2]
     mask = read(v["mask"], 0) if v.get("mask") else np.full((h, w), 255, np.uint8)
     if mask.shape != (h, w):
         raise ValueError("mask must match photo")
+    if "ortho" in v:
+        layer = v["ortho"]
+        views.append(dict(img=img, mask=v["valid"], eye=[*layer["center"], 10000],
+                          R=np.diag([1,-1,-1]).tolist(), f=1, w=w, h=h, hold=False,
+                          ortho=layer, width_m=w*layer["mpp"]))
+        continue
     f = v["f"]
     K = np.array([[f, 0, w / 2], [0, f, h / 2], [0, 0, 1.0]], float)
     if "control" in v:
@@ -112,18 +125,21 @@ for v in job["views"]:
         )
     )
 train = [i for i, v in enumerate(views) if not v["hold"]]
+street = [i for i in train if "ortho" not in views[i]]
 for v in views:
     if v["hold"] and any(
         np.linalg.norm(np.subtract(v["eye"], views[i]["eye"])) < 1e-5
         or np.array_equal(v["img"], views[i]["img"]) for i in train
     ):
         raise ValueError("Use an independent camera and photo for validation")
-if len({tuple(views[i]["eye"]) for i in train}) < 2:
+if len({tuple(views[i]["eye"]) for i in street}) < 2:
     raise ValueError("Need two distinct fitting cameras")
 
 
 def project(i, xyz):
     v = views[i]
+    if "ortho" in v:
+        return fusion.pixels(xyz[:, :2], v["ortho"], v["img"].shape)
     q = (xyz - v["eye"]) @ v["P"].T
     if np.min(q[:, 2]) <= 0:
         raise ValueError("Landmarks must be in front of camera")
@@ -160,10 +176,20 @@ for name, obj in job.get("parts", {}).items():
             for i in obs
         }
 
+    def joint(b):
+        r = residual(b, train).ravel()
+        if name in constraints:
+            delta = corners(b)[:4,:2] - constraints[name]
+            sigma = float(job["fusion"]["map"].get("sigma_m", .25))
+            if not 0 < sigma < 1000:
+                raise ValueError("Invalid map uncertainty")
+            r = np.concatenate([r, delta.ravel()/sigma])
+        return r
+
     b = init.copy()
     log = [metrics(b)]
     if active:
-        if len(set(obs) & set(train)) < 2:
+        if len(set(obs) & set(street)) < 2:
             raise ValueError(name + " needs landmarks in 2 training photos")
 
         def expand(x):
@@ -174,7 +200,7 @@ for name, obj in job.get("parts", {}).items():
         low = np.array([-np.inf] * 3 + [0.001] * 3 + [-np.inf])[active]
         for _ in range(min(12, job.get("passes", 10))):
             sol = least_squares(
-                lambda x: residual(expand(x), train).ravel(),
+                lambda x: joint(expand(x)),
                 b[active],
                 bounds=(low, np.inf),
                 loss="soft_l1",
@@ -184,9 +210,7 @@ for name, obj in job.get("parts", {}).items():
             if np.linalg.matrix_rank(sol.jac) < len(active):
                 raise ValueError(name + " underdetermined; lock unobserved parameters")
             candidate = expand(sol.x)
-            improvement = np.linalg.norm(residual(b, train)) - np.linalg.norm(
-                residual(candidate, train)
-            )
+            improvement = np.linalg.norm(joint(b)) - np.linalg.norm(joint(candidate))
             if improvement <= 0:
                 break
             b = candidate
@@ -203,6 +227,10 @@ for name, obj in job.get("parts", {}).items():
     )
     parts.append(part)
     report[name] = dict(box=b.tolist(), landmark_rmse_px=log, textures={})
+    if name in constraints:
+        report[name]["vertices_xy"] = xyz[:4,:2].tolist()
+        report[name]["map_rmse_m"] = float(np.sqrt(np.mean(np.sum(
+            (xyz[:4,:2]-constraints[name])**2, axis=1))))
     for side, ids in obj.get("paint", {}).items():
         face = xyz[sides[side]]
         u, e = face[1] - face[0], face[3] - face[0]
@@ -218,6 +246,8 @@ for name, obj in job.get("parts", {}).items():
             normal = np.cross(u, e)
             for i in train:
                 v = views[i]
+                if "ortho" in v:
+                    continue
                 ray = v["eye"] - face.mean(axis=0)
                 cosine = np.dot(normal, ray) / max(
                     1e-10, np.linalg.norm(ray) * np.linalg.norm(normal)
@@ -280,7 +310,7 @@ for name, obj in job.get("meshes", {}).items():
             verts.append(point)
             errors.append(None)
             continue
-        ids = [i for i in train if str(i) in point]
+        ids = [i for i in street if str(i) in point]
         if len(ids) < 2:
             raise ValueError("Need 2 rays per vertex")
         rays = []
@@ -346,9 +376,10 @@ if patches:
         uv[:, 1] = 1 - uv[:, 1]
         part["uv"][k] = uv.tolist()
     save("Atlas.png", atlas)
+fusion.compare_map(job,report,out)
 payload = dict(
     parts=parts,
-    views=[{k: v[k] for k in ("eye", "R", "f", "w", "h", "hold")} for v in views],
+    views=[{k: v[k] for k in ("eye", "R", "f", "w", "h", "hold", "width_m") if k in v} for v in views],
     base=str((root / job["base"]).resolve()) if job.get("base") else None,
     replace=job.get("replace", []),
     tile=job.get("tile", 64),
@@ -396,6 +427,7 @@ def evaluate(folder):
             dict(
                 regions=regions,
                 view=i,
+                source="satellite" if "ortho" in v else "street",
                 holdout=v["hold"],
                 photo_mae=float(diff[valid].mean()),
                 optimization_mae=float(cv.absdiff(base, final)[valid].mean()),
@@ -491,9 +523,15 @@ if a.quality == "high":
                 + ", ".join(missing)
                 + ". Verify visibility, material and occlusion."
             )
-    if len(train) < 3:
+    if len(street) < 3:
         findings.append("Only two training views. Check depth and hidden details.")
 
+if constraints:
+    for label, entry in json.loads((out/"fusion.json").read_text()).items():
+        if entry["fitted_map_iou"] < .8:
+            findings.append(label + " fitted footprint differs from the map. Verify registration.")
+        if entry.get("warning"):
+            findings.append(label + " " + entry["warning"])
 for name, part in report.items():
     for side, details in part.get("textures", {}).items():
         if details["coverage"] < 0.95:

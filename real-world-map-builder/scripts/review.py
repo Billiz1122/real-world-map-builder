@@ -170,7 +170,12 @@ def render(prefix):
     for i, v in enumerate(job["views"]):
         tmp.render.resolution_x = v["w"]
         tmp.render.resolution_y = v["h"]
-        cam.lens = cam.sensor_width * v["f"] / v["w"]
+        if "width_m" in v:
+            cam.type = "ORTHO"
+            cam.ortho_scale = v["width_m"]
+        else:
+            cam.type = "PERSP"
+            cam.lens = cam.sensor_width * v["f"] / v["w"]
         ob.matrix_world = (
             Matrix.Translation(Vector(v["eye"]))
             @ (Matrix(v["R"]).transposed() @ Matrix.Diagonal((1, -1, -1))).to_4x4()

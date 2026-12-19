@@ -19,7 +19,7 @@ class SetupTests(unittest.TestCase):
         for path in ("plugin.json", ".codex-plugin/plugin.json"):
             manifest = json.loads((plugin / path).read_text())
             self.assertEqual(manifest["name"], entry["name"])
-            self.assertEqual(manifest["version"], "4.4.0")
+            self.assertEqual(manifest["version"], "4.5.0")
         self.assertEqual(bootstrap.files(src), bootstrap.files(plugin / "skills" / src.name))
 
     def test_copy_rerun_and_upgrade(self):
