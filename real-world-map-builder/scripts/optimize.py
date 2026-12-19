@@ -8,6 +8,8 @@ import bpy
 from mathutils import Vector
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
+import zones
+import surfaces
 from game_profiles import profile, PROFILES
 
 p=argparse.ArgumentParser(description=__doc__)
@@ -19,8 +21,20 @@ p.add_argument("--max-triangles",type=int)
 p.add_argument("--ratio",type=float)
 p.add_argument("--texture",type=int)
 p.add_argument("--protect",nargs="+",default=[])
+zones.options(p)
 a=p.parse_args(sys.argv[sys.argv.index("--")+1:])
 cfg=profile(a.target,a.device,a.max_triangles,a.ratio,a.texture)
+mobile=a.device=="mobile"
+def job_limit(value, fallback):
+    if value is not None and value<=0:
+        p.error("Zone limits must be positive")
+    return fallback if value is None else value
+budget=job_limit(a.zone_triangles,150000 if mobile else 300000)
+max_objects=job_limit(a.zone_meshes,100 if mobile else 180)
+span=job_limit(a.zone_span,180 if mobile else 280)
+if budget<32:
+    p.error("Use at least 32 triangles per zone")
+cfg["max_triangles"]=min(budget,cfg["max_triangles"])
 src=a.source.resolve()
 out=a.out.resolve()
 if not bpy.app.background or not src.is_file() or out.exists():
@@ -41,6 +55,7 @@ out.mkdir(parents=True)
 scene=bpy.context.scene
 deps=bpy.context.evaluated_depsgraph_get()
 work=[]
+semantics=[]
 warnings=[]
 for inst in deps.object_instances:
     obj=inst.object
@@ -56,6 +71,7 @@ for inst in deps.object_instances:
     for index,slot in enumerate(obj.material_slots):
         if index<len(mesh.materials):
             mesh.materials[index]=slot.material.original if slot.material else None
+    semantics.append(surfaces.describe(obj.original))
     work.append((obj.name,mesh,inst.matrix_world.copy()))
 if not work:
     p.error("No visible static meshes")
@@ -67,6 +83,28 @@ for other in list(bpy.data.scenes):
     if other!=target:
         bpy.data.scenes.remove(other)
 bpy.context.view_layer.update()
+if a.target=="roblox":
+    import visual_check
+    frame=visual_check.capture(work,out,"Master")
+local_mats={}
+local_images={}
+for _,mesh,_ in work:
+    for idx,mat in enumerate(mesh.materials):
+        if not mat or not mat.library:
+            continue
+        if mat not in local_mats:
+            clone=mat.copy()
+            local_mats[mat]=clone
+            if clone.node_tree:
+                for node in clone.node_tree.nodes:
+                    if node.type=="TEX_IMAGE" and node.image and node.image.library:
+                        old=node.image
+                        if old not in local_images:
+                            local_images[old]=old.copy()
+                            if not old.packed_file:
+                                local_images[old].filepath=bpy.path.abspath(old.filepath, library=old.library)
+                        node.image=local_images[old]
+        mesh.materials[idx]=local_mats[mat]
 images=set()
 for _,mesh,_ in work:
     for mat in mesh.materials:
@@ -146,9 +184,11 @@ records=[]
 expected={}
 for i,(name,mesh,matrix) in enumerate(work):
     before=len(mesh.loop_triangles)
-    original=mesh
     kept="unchanged"
     protected=any(term.casefold() in name.casefold() for term in a.protect)
+    if a.target=="roblox":
+        protected |= name.lower().startswith(("ground","road_","water_","plaza_","park_","building_"))
+        protected |= any(t in name.lower() for t in ("letter","text_","glyph","logo","ป้าย","อักษร"))
     if before>1000 and cfg["ratio"]<1 and not protected:
         tmp=bpy.data.objects.new("Candidate",mesh)
         target.collection.objects.link(tmp)
@@ -176,19 +216,50 @@ for i,(name,mesh,matrix) in enumerate(work):
         target.collection.objects.link(obj)
         obj.matrix_world=matrix
         obj["source_name"]=name
+        obj["rwm_slots"]=json.dumps(semantics[i],ensure_ascii=False)
         names.append(obj.name)
     records.append(dict(source=name,triangles=before,decision=kept,outputs=names))
 bpy.context.view_layer.update()
+surfaces.save(out,[dict(source=row["source"],outputs=row["outputs"],slots=semantics[i])
+                   for i,row in enumerate(records)])
 expected={o.name:signature(o) for o in target.objects}
 if any(not 0<r["triangles"]<=cfg["max_triangles"] for r in expected.values()):
     raise ValueError("Triangle budget exceeded")
+# Preserve the exact optimized world-space geometry for round-trip checks.
+from mathutils.kdtree import KDTree
+import numpy as np
+
+def world_points(o):
+    xyz=np.empty((len(o.data.vertices),3),dtype=np.float32)
+    o.data.vertices.foreach_get("co",xyz.ravel())
+    m=np.asarray(o.matrix_world,dtype=np.float64)
+    return xyz@m[:3,:3].T+m[:3,3]
+
+points={o.name:world_points(o) for o in target.objects}
+groups=zones.partition(expected,budget,max_objects,span)
+manifest=dict(origin=[0,0,0],coordinate_frame="Blender XYZ, Z up",unit_m=target.unit_settings.scale_length,
+              triangle_budget=budget,mesh_budget=max_objects,center_span=span,zones=[])
 bpy.ops.wm.save_as_mainfile(filepath=str(out/"Game.blend"),compress=True)
-bpy.ops.export_scene.fbx(filepath=str(out/"Game.fbx"),object_types={"MESH"},
-    use_triangles=True,apply_scale_options="FBX_SCALE_UNITS",path_mode="COPY",
-    embed_textures=True,bake_anim=False)
+bpy.ops.object.select_all(action="DESELECT")
+for i,names in enumerate(groups):
+    filename="Game.fbx" if len(groups)==1 else f"Zone_{i:04d}.fbx"
+    for key in names:
+        target.objects[key].select_set(True)
+    bpy.ops.export_scene.fbx(filepath=str(out/filename),object_types={"MESH"},
+        use_selection=True,use_triangles=True,apply_scale_options="FBX_SCALE_UNITS",
+        path_mode="COPY",embed_textures=True,bake_anim=False)
+    for key in names:
+        target.objects[key].select_set(False)
+    bounds=[fn(expected[k]["bounds"][j] for k in names)
+            for j,fn in enumerate((min,min,min,max,max,max))]
+    manifest["zones"].append(dict(file=filename,meshes=names,bounds=bounds,
+         triangles=sum(expected[k]["triangles"] for k in names),translation=[0,0,0]))
 bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.ops.import_scene.fbx(filepath=str(out/"Game.fbx"))
-bpy.context.view_layer.update()
+for zone in manifest["zones"]:
+    bpy.ops.import_scene.fbx(filepath=str(out/zone["file"]))
+    bpy.context.view_layer.update()
+    if set(zone["meshes"])!={o.name for o in bpy.context.selected_objects if o.type=="MESH"}:
+        raise ValueError("Zone import mismatch "+zone["file"])
 actual={o.name:signature(o) for o in bpy.context.scene.objects if o.type=="MESH"}
 if actual.keys()!=expected.keys():
     raise ValueError("Mesh list changed on import")
@@ -197,12 +268,45 @@ for key,r in actual.items():
     if (r["triangles"]!=ref["triangles"] or (ref["uv"] and not r["uv"])
         or max(abs(x-y) for x,y in zip(r["bounds"],ref["bounds"]))>.005):
         raise ValueError("FBX triangle, UV or bounds mismatch "+key)
+def deviation(left,right):
+    tree=KDTree(len(left))
+    for i,xyz in enumerate(left):
+        tree.insert(xyz,i)
+    tree.balance()
+    return max(tree.find(v)[2] for v in right)
+
+max_error=0.
+for obj in bpy.context.scene.objects:
+    if obj.type!="MESH":
+        continue
+    old,new=points.pop(obj.name),world_points(obj)
+    if old.shape==new.shape and np.array_equal(old,new):
+        continue
+    max_error=max(max_error,deviation(old,new),deviation(new,old))
+if max_error>.005:
+    raise ValueError("World position deviation exceeds 5 mm")
+manifest["max_vertex_deviation_m"]=max_error
+manifest["verified_in_blender"]=True
+(out/"zones.json").write_text(json.dumps(manifest,indent=2))
 loaded=[im for im in bpy.data.images if im.users and im.type=="IMAGE"]
 if any(min(im.size)<=0 or (cfg["texture"] and max(im.size)>cfg["texture"]) for im in loaded):
     raise ValueError("Check exported texture dimensions")
+if any(not im.packed_file for im in loaded):
+    warnings.append("Some image files are external. Pack and recheck before distribution.")
 if len(loaded)<len(images):
     warnings.append("Some source images did not round-trip. Inspect materials and bake before use.")
-report=dict(profile=cfg,source_triangles=sum(r["triangles"] for r in records),
+visual={}
+if a.target=="roblox":
+    visual_check.capture([(o.name,o.data,o.matrix_world.copy()) for o in bpy.context.scene.objects
+                          if o.type=="MESH"],out,"Reimport",frame)
+    visual=visual_check.compare(out)
+    if any(v["silhouette_iou"]<.98 or v["linear_rgb_mae"]>.05 for v in visual.values()):
+        warnings.append("Visual mismatch. Inspect previews, protect details or bake before delivery.")
+    (out/"Roblox-import.txt").write_text(
+        "Import each FBX once with identical scale and axes. Use scene position and scene origin pivot. "
+        "Do not recenter files individually. All offsets are already included. Check materials, "
+        "scale and seams in Studio before publishing. See zones.json and optimization.json.",encoding="utf8")
+report=dict(visual=visual,profile=cfg,zone_files=len(groups),max_vertex_deviation_m=max_error,source_triangles=sum(r["triangles"] for r in records),
             game_triangles=sum(r["triangles"] for r in actual.values()),
             max_mesh_triangles=max(r["triangles"] for r in actual.values()),
             source_meshes=len(records),game_meshes=len(actual),textures=textures,

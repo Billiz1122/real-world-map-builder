@@ -5,6 +5,9 @@ from mathutils import Vector
 if not bpy.app.background:
     raise RuntimeError("Run via build.py in a fresh background process")
 out = Path(sys.argv[-1])
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import surfaces
+labels=json.loads((out/"materials.json").read_text(encoding="utf8")) if (out/"materials.json").exists() else {}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.unit_settings.system = "METRIC"
@@ -50,6 +53,8 @@ for name, vertices, faces in json.loads((out / "geometry.json").read_text()):
     mesh.materials.append(mat)
     obj = bpy.data.objects.new(name, mesh)
     obj.location = center
+    if name in labels:
+        surfaces.annotate(obj,labels[name])
     col.objects.link(obj)
 bpy.context.view_layer.update()
 for screen in bpy.data.screens:
@@ -70,6 +75,9 @@ assert "FINISHED" in bpy.ops.export_scene.fbx(
     use_triangles=True,
 )
 expected = {o.name: (o.dimensions.copy(), o.location.copy()) for o in scene.objects}
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import surfaces
+labels=json.loads((out/"materials.json").read_text(encoding="utf8")) if (out/"materials.json").exists() else {}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 assert "FINISHED" in bpy.ops.import_scene.fbx(filepath=str(out / "Map.fbx"))
 bpy.context.view_layer.update()

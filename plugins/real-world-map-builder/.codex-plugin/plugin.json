@@ -1,6 +1,6 @@
 {
   "name": "real-world-map-builder",
-  "version": "4.6.0",
+  "version": "4.7.0",
   "description": "Generate real-world 3D maps for Blender and Roblox Studio from OpenStreetMap, coordinates and licensed photographs. Combine 2D maps, satellite imagery and street views for iterative Blender fitting and game-specific static FBX optimization.",
   "author": {
     "name": "Billiz1122",

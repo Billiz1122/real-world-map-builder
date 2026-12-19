@@ -3,6 +3,7 @@
 import argparse, json, math, shutil, subprocess, warnings
 from pathlib import Path
 import quality
+import zones
 import fusion
 import cv2 as cv
 import numpy as np
@@ -13,6 +14,7 @@ p.add_argument("job", type=Path)
 p.add_argument("out", type=Path)
 p.add_argument("--blender", default=shutil.which("blender") or "")
 quality.add(p)
+zones.add_target(p)
 a = p.parse_args()
 q = quality.PRESETS[a.quality]
 root = a.job.resolve().parent
@@ -561,3 +563,5 @@ if not findings:
 (out / "REVIEW.md").write_text(
     "# Visual review queue\n\n" + "\n".join("- " + f for f in findings), encoding="utf8"
 )
+
+zones.publish_copy(a, out/"Editable.blend")

@@ -10,6 +10,7 @@ import sys
 import time
 
 import quality
+import zones
 
 
 def grid(lat, lon, cols, rows, half):
@@ -82,6 +83,7 @@ def main():
     p.add_argument("--jobs",type=Path)
     p.add_argument("--blender",default=shutil.which("blender"))
     quality.add(p)
+    zones.add_target(p)
     a=p.parse_args()
     if not (abs(a.lat)<84 and abs(a.lon)<179 and 20<=a.half<=600 and
             1<=a.cols and 1<=a.rows and a.cols*a.rows<=10000 and
@@ -218,6 +220,7 @@ def main():
     if state["built"]!=len(cells) or any(c["fit_errors"] or (state["survey_requested"] and
             c.get("survey",{}).get("incomplete",True)) for c in cells):
         return 2
+    zones.publish_copy(a, root/"City.blend")
     return 0
 
 

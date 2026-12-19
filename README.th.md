@@ -12,7 +12,11 @@ npx skills add Billiz1122/real-world-map-builder --skill real-world-map-builder
 
 [Codex plugin](docs/install.md#codex-via-github) · [SKILL.md](real-world-map-builder/SKILL.md) · [Agent guide](llms.txt)
 
-**V4.6 เลือกคุณภาพสูงอัตโนมัติ** สั่ง “ปั้นโมเดลจุดนี้ให้หน่อย” พร้อมพิกัดได้เลย ระบุ “คุณภาพกลาง” หรือ “คุณภาพต่ำ” เฉพาะเมื่อต้องการลดรายละเอียด โปรแกรมสร้างผังตั้งต้นจาก OSM แล้ว Agent ต้องเก็บรายละเอียดต่อจากภาพที่มี พร้อมบอกส่วนที่ตรวจไม่ได้ [วิธีตรวจรายละเอียด](real-world-map-builder/references/detail.md)
+**V4.7 เลือกคุณภาพสูงอัตโนมัติ** สั่ง “ปั้นโมเดลจุดนี้ให้หน่อย” พร้อมพิกัดได้เลย ระบุ “คุณภาพกลาง” หรือ “คุณภาพต่ำ” เฉพาะเมื่อต้องการลดรายละเอียด โปรแกรมสร้างผังตั้งต้นจาก OSM แล้ว Agent ต้องเก็บรายละเอียดต่อจากภาพที่มี พร้อมบอกส่วนที่ตรวจไม่ได้ [วิธีตรวจรายละเอียด](real-world-map-builder/references/detail.md)
+
+### V4.7 · ปั้นใน Blender ก่อน แล้วแยกโซนสำหรับเกม
+
+สั่ง “ปั้นแมพสำหรับ Roblox” แล้ว Agent จะเลือกโปรไฟล์ให้เอง ตรวจ[ผิวน้ำ ฟองคลื่น และวัสดุรายชิ้น](real-world-map-builder/references/materials.md) จากภาพ แยกเมืองเป็น[ไฟล์ FBX ตามความหนาแน่น](real-world-map-builder/references/optimize.md#v47-adaptive-zones) โดยใช้พิกัดกลางเดียวกัน แล้วนำไฟล์กลับมาตรวจใน Blender ส่วนแสงและประสิทธิภาพใน Studio ต้องทดสอบแยก
 
 ### V4.6 · Optimize ตามเกมที่ต้องการ
 
@@ -30,7 +34,7 @@ python real-world-map-builder/scripts/rwm.py optimize work/map/Map.blend work/ro
 python real-world-map-builder/scripts/rwm.py fit real-world-map-builder/references/example45.json work/fusion45
 ~~~
 
-**V4.6 · ค้นภาพถนนหลายมุม** — Agent ค้น Panoramax และ Wikimedia Commons เบื้องหลังฟรี คัดภาพที่เห็นจุดเดียวกัน แล้วเทียบแก้รูปทรงและ Texture เมื่อมีข้อมูลกล้องและจุดอ้างอิง หรือส่งภาพซ้อนกันเข้า COLMAP และ OpenMVS
+**V4.7 · ค้นภาพถนนหลายมุม** — Agent ค้น Panoramax และ Wikimedia Commons เบื้องหลังฟรี คัดภาพที่เห็นจุดเดียวกัน แล้วเทียบแก้รูปทรงและ Texture เมื่อมีข้อมูลกล้องและจุดอ้างอิง หรือส่งภาพซ้อนกันเข้า COLMAP และ OpenMVS
 
 [คู่มือภาพหลายมุม](real-world-map-builder/references/street.md) · ใช้กล้องออฟไลน์ถ่ายจากไฟล์ 360° ของคุณได้โดยไม่ต่อเน็ต การค้นภาพออนไลน์ฟรีไม่ต้องใช้คีย์ ส่วน Google Street View เป็นตัวเลือกแยก ลิงก์แผนที่อย่างเดียวไม่มีไฟล์ภาพสำหรับปั้นโมเดล
 

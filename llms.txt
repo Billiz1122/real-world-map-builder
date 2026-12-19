@@ -21,3 +21,5 @@ For the Codex plugin, add the Billiz1122/real-world-map-builder marketplace and 
 - [Map, satellite and street fusion](https://github.com/Billiz1122/real-world-map-builder/blob/main/real-world-map-builder/references/fusion.md) – Joint footprint, roof and facade fitting with Blender comparison renders.
 
 - [Game optimization](https://github.com/Billiz1122/real-world-map-builder/blob/main/real-world-map-builder/references/optimize.md) – Static FBX profiles for Roblox, Unity, Unreal, Godot and custom budgets.
+
+- [Water and material review](https://github.com/Billiz1122/real-world-map-builder/blob/main/real-world-map-builder/references/materials.md) – Inspect visual evidence and classify surfaces per slot before adaptive game exports.

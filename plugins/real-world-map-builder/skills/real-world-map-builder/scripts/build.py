@@ -3,6 +3,8 @@
 import argparse, json, math, os, re, shutil, subprocess, sys, time
 from pathlib import Path
 import quality
+import zones
+import surfaces
 from urllib.request import Request, urlopen
 from urllib.parse import urlencode
 
@@ -18,6 +20,7 @@ p.add_argument("--blender", default=shutil.which("blender") or "")
 p.add_argument("--tile", type=int, default=128)
 p.add_argument("--grid-lat", type=float, help="Shared city grid latitude")
 quality.add(p)
+zones.add_target(p)
 a = p.parse_args()
 q = quality.PRESETS[a.quality]
 start = time.monotonic()
@@ -254,6 +257,15 @@ stats.update(
     objects=len(meshes),
     triangles=sum(len(f) - 2 for _, _, fs in meshes for f in fs),
 )
+tags_by_id = {str(el["id"]):el.get("tags",{}) for el in data["elements"] if el["type"]=="way"}
+labels={}
+for name,_,_ in meshes:
+    tags=tags_by_id.get(name.split("_")[1],{}) if name.startswith("Building_") else {}
+    row=surfaces.classify(name,tags=tags)
+    if tags.get("roof:material"):
+        row["roof"]=surfaces.classify("roof", tags={"material":tags["roof:material"]})
+    labels[name]=row
+surfaces.save(out,labels)
 tmp = out / "geometry.json"
 tmp.write_text(json.dumps(meshes), encoding="utf8")
 subprocess.run(
@@ -298,3 +310,5 @@ Base map only. Record each visible item, source, modeled state and gaps before f
         encoding="utf8",
     )
 print(stats)
+
+zones.publish_copy(a, out/"Map.blend")

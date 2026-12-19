@@ -22,7 +22,7 @@ def fetch(url, photo=False):
     req = Request(
         url,
         headers={
-            "User-Agent": "RealWorldMapBuilder/4.6 (+https://github.com/Billiz1122/real-world-map-builder)"
+            "User-Agent": "RealWorldMapBuilder/4.7 (+https://github.com/Billiz1122/real-world-map-builder)"
         },
     )
     with build_opener(NoRedirect()).open(req, timeout=12) as r:

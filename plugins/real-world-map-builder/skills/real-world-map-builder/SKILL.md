@@ -3,11 +3,17 @@ name: real-world-map-builder
 description: Default to high detail for “ปั้นโมเดลจุดนี้ให้หน่อย” or “model this place”. Build tiled city-scale scenes (ปั้นทั้งเมือง) and real-world 3D maps for Blender and Roblox Studio from OpenStreetMap (OSM), coordinates, map pins, or licensed photos. Use for a Blender city generator, street scenes, photo-to-3D photogrammetry with COLMAP and OpenMVS, 2D map, satellite and street view fusion, multi-view facade matching, texture projection, game-specific mesh optimization for Roblox, Unity, Unreal and Godot, Hunyuan3D props and FBX export. Find free street photos on Panoramax and Wikimedia Commons, aim offline 360 cameras, or use optional Google Street View. สร้างแมพ Roblox จากสถานที่จริง ปั้นเมืองใน Blender จากพิกัดหรือรูปถ่ายหลายมุม เทียบภาพ ปรับโมเดลและพื้นผิว ส่งออก FBX
 ---
 
-# Real World Map Builder V4.6
+# Real World Map Builder V4.7
+
+## Identify water and materials visually
+
+ทุกงานให้ Agent ดูภาพอ้างอิงและภาพเรนเดอร์เองก่อนเลือกวัสดุ ตรวจว่าตรงไหนเป็นน้ำ รวมถึงน้ำตก น้ำพุ น้ำในบ่อ ทะเล และน้ำตกแต่ง แยกผิวน้ำ ฟองคลื่น ฐานรอง และวัตถุข้างเคียง ใช้คำยืนยันของผู้ใช้กับส่วนที่ชี้ ตรวจขอบน้ำ เงาสะท้อน ระลอกคลื่น และบริบทหลายมุม ห้ามตัดสินจากสีฟ้าหรือชื่อวัตถุอย่างเดียว
+
+Follow [visual material inspection](references/materials.md) for every real scene. Inspect references and renders for water even when unnamed. Distinguish physical water from decorative water effects, foam and supporting solids. Use region-specific user corrections. Identify object kind and surface separately per mesh or slot. Run materials on the Blender master, review unidentified regions and save evidence-backed labels before the final export. Use unknown when uncertain. Never auto-convert an entire blue object into water.
 
 ## Optimize for the requested game
 
-If the user requests optimization for a game, including “Optimize ให้เข้ากับ Roblox”, follow [target-aware export](references/optimize.md). Select the requested engine and device, apply project-specific budgets when known, run optimize on the completed static scene and compare the result with the high-detail original. Protect important details and preserve the master. Report actual export changes and runtime test status. Leave this extra pass off when unrequested.
+A request for a game, including “ปั้นแมพสำหรับ Roblox”, automatically selects its export profile even without the word optimize. Always model and inspect the full-detail Blender master first. Use [target-aware export](references/optimize.md). Select standard unless mobile or another device was requested. Export the final material-reviewed copy. Keep the original. Split large scenes into adaptive FBX zones in a shared frame. Check zones.json, material labels, reimport error and paired renders. Correct visible differences before delivery. State whether the game itself was tested. Never assume perfect visual parity from Blender alone. No target means no automatic game pass.
 
 ## Combine map, overhead and street observations
 
