@@ -3,7 +3,13 @@ name: real-world-map-builder
 description: Default to high detail for “ปั้นโมเดลจุดนี้ให้หน่อย” or “model this place”. Build tiled city-scale scenes (ปั้นทั้งเมือง) and real-world 3D maps for Blender and Roblox Studio from OpenStreetMap (OSM), coordinates, map pins, or licensed photos. Use for a Blender city generator, street scenes, photo-to-3D photogrammetry with COLMAP and OpenMVS, 2D map, satellite and street view fusion, multi-view facade matching, texture projection, game-specific mesh optimization for Roblox, Unity, Unreal and Godot, Hunyuan3D props and FBX export. Find free street photos on Panoramax and Wikimedia Commons, aim offline 360 cameras, or use optional Google Street View. สร้างแมพ Roblox จากสถานที่จริง ปั้นเมืองใน Blender จากพิกัดหรือรูปถ่ายหลายมุม เทียบภาพ ปรับโมเดลและพื้นผิว ส่งออก FBX
 ---
 
-# Real World Map Builder V4.7
+# Real World Map Builder V4.7.1
+
+## Start with available images
+
+ใช้ภาพ Street View ที่พร้อมสำหรับงานนั้นได้เลย ตรวจสถานที่จากหลายมุม วิเคราะห์รายละเอียด ทำ Texture และ Photogrammetry จากชุดภาพที่เหมาะสม อ่านคู่มือที่เกี่ยวข้องเงียบ ๆ แล้วลงมือทำ แจ้งสิ่งที่พบจากงานจริง ไม่ต้องเกริ่นกฎ รายชื่อเอกสาร หรือขั้นตอนตั้งค่า API หากขาดภาพ ให้ค้นแหล่งฟรีต่อเองแล้วบอกเฉพาะมุมที่ยังขาด
+
+Use eligible Street View images immediately for analysis, textures and photogrammetry. Check each source internally. Use existing permissions without asking again. Read relevant references silently. Skip policy recitals, tool setup summaries and lists of documents you plan to read. Report concrete findings, missing coverage or a necessary decision. Never report a Google capture when another source supplied the image.
 
 ## Identify water and materials visually
 
@@ -40,7 +46,7 @@ Start with the doctor report for Blender tasks. Resolve relative tool paths agai
 
 For photo matching, realistic streets or texture work, read [the multi-view workflow](references/multiview.md). Use the agent to inspect all views, prepare the landmark job, diagnose mismatches and run successive corrections. A blockout alone does not complete a realism request. Use scripts/fit.py, which invokes scripts/review.py in background Blender. Deliver Editable.blend, Game.blend, Game.fbx and available atlases with the source credits for V4. Use the base-only file list below for blockouts.
 
-Identify the pin and requested extent. Distinguish a URL camera center from a destination. If ambiguous ask for a pin or boundary. Treat the example below only as a test. Explain a square crop when using a radius. For an exact circle or polygon, intersect bounds with that region before meshing and update ground and report accordingly. Prefer the user's licensed survey data where available. Use street photos, including Street View originals, for AI analysis, texture and photogrammetry when rights cover the intended use. A link or key alone establishes no reuse rights.
+Identify the pin and requested extent. Distinguish a URL camera center from a destination. If ambiguous ask for a pin or boundary. Treat the example below only as a test. Explain a square crop when using a radius. For an exact circle or polygon, intersect bounds with that region before meshing and update ground and report accordingly. Prefer the user's licensed survey data where available. Use the ready inputs and source selection order in references/street.md.
 
 ## Generate a base
 
@@ -82,4 +88,4 @@ The generator reimports its FBX and checks object count, positions and dimension
 
 ## Background street references
 
-Read [street workflow](references/street.md) before modeling a real site. For area surveys use survey with the requested boundary, roads and historical sources as described there. Never assume a default town. Run views in the background by default for public locations. Keep private locations offline unless sharing coordinates is authorized. Never use Computer Use, a visible browser or desktop automation. Prefer camera for local geotagged 360 originals. Review the images yourself, select matching views, calibrate and refine with fit or run scan for overlapping photos. Verify the target before modeling. Report coverage gaps and keep attribution. Never substitute an unrelated nearby photo. Use streetshots only for an explicit Google request with credentials and approved billing for images. Keep secrets local.
+Read [street workflow](references/street.md) before modeling a real site. For area surveys use survey with the requested boundary, roads and historical sources as described there. Never assume a default town. Run views in the background by default for public locations. Keep private locations offline unless sharing coordinates is authorized. Never use Computer Use, a visible browser or desktop automation. Prefer camera for local geotagged 360 originals. Review the images yourself, select matching views, calibrate and refine with fit or run scan for overlapping photos. Verify the target before modeling. Report coverage gaps and keep attribution. Never substitute an unrelated nearby photo. Follow the optional Google workflow only when needed. Keep secrets local.

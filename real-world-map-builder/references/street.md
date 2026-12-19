@@ -1,5 +1,7 @@
 # Background street references
 
+Use ready source files first, including previously authorized Street View originals. Check per-use permissions silently. Run camera for local panoramas, or views and select for open photos if views are missing. Proceed directly to fit or scan with suitable inputs. These paths do not require streetshots or a Google account. When Google is specifically requested and already configured, reuse existing authorization within its scope. Do not start a new paid operation without approval. If one source is unavailable, continue independent work. Mention setup only when it actually blocks the requested result or the user asks about setup.
+
 Use Python 3.10+ from the skill directory. No browser, user profile, desktop automation, server or listening port is required. For asynchronous use, run the commands with the agent's background process runner. On Windows use Python subprocess.Popen with creationflags=subprocess.CREATE_NO_WINDOW and an explicit working directory. Check the exit code and JSON when the worker finishes.
 
 ## Area survey
