@@ -1,8 +1,27 @@
-# Real World Map Builder V4
+# Real World Map Builder · สกิลและปลั๊กอินสร้างแมพ 3D สำหรับ Blender และ Roblox
 
 ใช้กับ Agent ที่อ่าน SKILL.md และรันคำสั่งในเครื่องได้ หรือเรียกจาก Python โดยตรง ดูตัวอย่างคำสั่งทั้งหมดใน [README.md](README.md)
 
 [English](README.md) · [คู่มือคำสั่งและผลทดสอบ](docs/advanced.md)
+
+**ติดตั้งสกิลผ่าน Skills CLI สำหรับ Codex, Claude Code หรือ GitHub Copilot**
+
+~~~sh
+npx skills add Billiz1122/real-world-map-builder --skill real-world-map-builder
+~~~
+
+[Codex plugin](docs/install.md#codex-via-github) · [SKILL.md](real-world-map-builder/SKILL.md) · [Agent guide](llms.txt)
+
+## หาดบางแสน · ภาพจริงเทียบกับโมเดล
+
+| BEFORE · ภาพถ่ายจริง | AFTER · โมเดล Blender |
+|:---:|:---:|
+| <img src="docs/images/BangSaen-Photo.jpg" alt="Bang Saen beach umbrellas, real photo" width="460"> | <img src="docs/images/Beach-After.png" alt="Bang Saen umbrellas, Blender render" width="460"> |
+| <img src="docs/images/Walk-Photo.jpg" alt="Bang Saen palm promenade, real photo" width="460"> | <img src="docs/images/Walk-After.png" alt="Bang Saen promenade, Blender render" width="460"> |
+
+ภาพซ้ายใช้เทียบกับฉากจำลองที่สร้างไว้แล้ว ตำแหน่งกล้อง สี และจำนวนร่มต่างกัน ตัวอย่างนี้สร้างจากผัง OpenStreetMap และสคริปต์ Blender
+
+[Slyronit](https://commons.wikimedia.org/wiki/File:Bang_Saen_Beach_03.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) &nbsp; / &nbsp; [CHAMRAT CHAROENKHET](https://commons.wikimedia.org/wiki/File:View_Bang_Saen_-_panoramio.jpg) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 
 ## ติดตั้งอัตโนมัติบน Windows x64
 
@@ -41,7 +60,7 @@ codex plugin add real-world-map-builder@billiz-maps
 
 ![มุมมองจากชายหาด](docs/images/Promenade.png)
 
-หลังตั้งค่า Blender ตามคู่มือด้านล่าง ใช้คำสั่งนี้จากโฟลเดอร์หลักของรีโปเพื่อสร้างตัวอย่าง พร้อมไฟล์ Blender, FBX และภาพสองมุม เลือกโฟลเดอร์ปลายทางใหม่ทุกครั้ง ตัวอย่างนี้ใช้สคริปต์เฉพาะที่ทำงานออฟไลน์ได้
+หลังตั้งค่า Blender ตามคู่มือด้านล่าง ใช้คำสั่งนี้จากโฟลเดอร์หลักของรีโปเพื่อสร้างตัวอย่าง พร้อมไฟล์ Blender, FBX และภาพสี่มุม เลือกโฟลเดอร์ปลายทางใหม่ทุกครั้ง ตัวอย่างนี้ใช้สคริปต์เฉพาะที่ทำงานออฟไลน์ได้
 
 ~~~powershell
 & $blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P examples/bang_saen.py -- work/bang-saen

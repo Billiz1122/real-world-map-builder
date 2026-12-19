@@ -384,6 +384,10 @@ def render(name, loc, target, lens):
     bpy.ops.render.render(write_still=True)
 
 
+s.render.resolution_x = 1080
+render("Beach-After", (-35, -17.35, 3.34), (10, -12, 4.33), 30)
+render("Walk-After", (-72, 16.85, 2.57), (0, 15.8, 4.6), 24)
+s.render.resolution_x = 1440
 render("Promenade", (-51, -22, 4.1), (-12, 1, 3.8), 32)
 render("BangSaen", (-96, -102, 72), (0, 0, 1), 46)
 s.render.filepath = "//BangSaen.png"

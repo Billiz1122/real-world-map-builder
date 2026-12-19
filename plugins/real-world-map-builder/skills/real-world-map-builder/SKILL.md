@@ -1,6 +1,6 @@
 ---
 name: real-world-map-builder
-description: Build and refine real-world Blender maps from OSM, Street View links, Panoramax, 360 photos, map pins, local video and multi-angle photos. Use for สร้างแมพเหมือนจริง 1 ต่อ 1, เทียบรูปหลายมุม, แก้โมเดลและ Texture, COLMAP, OpenMVS, Hunyuan3D, scan to FBX, shot lists, frame triage, streets, parks, water, facades, UV atlases, iterative render matching, optimization and local Roblox FBX handoff.
+description: Build real-world 3D maps for Blender and Roblox Studio from OpenStreetMap (OSM), coordinates, map pins, or licensed photos. Use for a Blender city generator, street scenes, photo-to-3D photogrammetry with COLMAP and OpenMVS, multi-view facade matching, texture projection, mesh optimization, Hunyuan3D props and FBX export. StreetFree searches Panoramax and generates Google Street View links. สร้างแมพ Roblox จากสถานที่จริง ปั้นเมืองใน Blender จากพิกัดหรือรูปถ่ายหลายมุม เทียบภาพ ปรับโมเดลและพื้นผิว ส่งออก FBX
 ---
 
 # Real World Map Builder V4

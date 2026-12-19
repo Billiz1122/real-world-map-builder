@@ -1,10 +1,31 @@
 <div align="center">
 
-# Real World Map Builder · V4
+# Real World Map Builder · Blender & Roblox 3D Maps
 
-**Build a Blender district from a map pin. Refine individual buildings from photographs.**
+**An AI Agent Skill and Codex plugin for turning OpenStreetMap data and licensed photos into editable Blender scenes and Roblox Studio FBX assets.**
 
 [Quick start](#quick-start) · [Install for AI agents](#install-for-ai-agents) · [Examples](#examples) · [CLI & benchmarks](docs/advanced.md) · [ภาษาไทย](README.th.md)
+
+</div>
+
+**Install the skill with the Skills CLI for Codex, Claude Code or GitHub Copilot**
+
+~~~sh
+npx skills add Billiz1122/real-world-map-builder --skill real-world-map-builder
+~~~
+
+[Codex plugin](docs/install.md#codex-via-github) · [SKILL.md](real-world-map-builder/SKILL.md) · [Agent guide](llms.txt)
+
+## Bang Saen, Thailand · Before and after
+
+| BEFORE · Real photographs | AFTER · Blender renders |
+|:---:|:---:|
+| <img src="docs/images/BangSaen-Photo.jpg" alt="Bang Saen beach umbrellas, real photo" width="460"> | <img src="docs/images/Beach-After.png" alt="Bang Saen umbrellas, Blender render" width="460"> |
+| <img src="docs/images/Walk-Photo.jpg" alt="Bang Saen palm promenade, real photo" width="460"> | <img src="docs/images/Walk-After.png" alt="Bang Saen promenade, Blender render" width="460"> |
+
+The photos show the real location for comparison. The Blender scene was built independently using OpenStreetMap and procedural geometry. Camera positions, colors and umbrella counts differ.
+
+[Slyronit](https://commons.wikimedia.org/wiki/File:Bang_Saen_Beach_03.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) &nbsp; / &nbsp; [CHAMRAT CHAROENKHET](https://commons.wikimedia.org/wiki/File:View_Bang_Saen_-_panoramio.jpg) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 
 ![Bang Saen Beach Blender study with palm trees, striped parasols and beach road](docs/images/BangSaen.png)
 
@@ -12,7 +33,7 @@
 
 <sub>Stylized scene built with the <a href="examples/bang_saen.py">included Blender script</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</sub>
 
-</div>
+
 
 Use this [Agent Skill](real-world-map-builder/SKILL.md) or the Python CLI to turn OpenStreetMap data, overlapping photos and video frames into editable 3D assets. Keep the original geometry in Blender and export a lighter FBX for a game editor such as Roblox Studio.
 

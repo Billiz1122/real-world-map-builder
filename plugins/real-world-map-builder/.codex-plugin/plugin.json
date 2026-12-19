@@ -1,7 +1,7 @@
 {
   "name": "real-world-map-builder",
-  "version": "4.2.0",
-  "description": "Build editable Blender scenes from map pins and authorized photos, check multiple views and export FBX for Roblox.",
+  "version": "4.2.1",
+  "description": "Generate real-world 3D maps for Blender and Roblox Studio from OpenStreetMap, coordinates and licensed photographs. Match facades across views and export FBX.",
   "author": {
     "name": "Billiz1122",
     "url": "https://github.com/Billiz1122"
@@ -10,10 +10,17 @@
   "license": "MIT",
   "keywords": [
     "blender",
-    "roblox",
-    "maps",
+    "roblox-studio",
+    "openstreetmap",
+    "3d-map-generator",
     "photogrammetry",
-    "streetfree"
+    "fbx",
+    "colmap",
+    "openmvs",
+    "panoramax",
+    "streetfree",
+    "agent-skills",
+    "codex-plugin"
   ],
   "skills": "./skills/",
   "interface": {

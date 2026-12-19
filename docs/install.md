@@ -1,4 +1,4 @@
-# Real World Map Builder 4.2.0
+# Real World Map Builder 4.2.1
 
 ## Windows x64
 

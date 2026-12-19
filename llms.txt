@@ -1,0 +1,17 @@
+# Real World Map Builder
+
+> Open-source AI Agent Skill and Codex plugin for real-world 3D map generation with Blender, OpenStreetMap and Roblox Studio. สกิลสร้างแมพ 3D จากพิกัดและรูปสถานที่จริงสำหรับ Blender และ Roblox
+
+## Choose a workflow
+
+- [Skill definition](https://github.com/Billiz1122/real-world-map-builder/blob/main/real-world-map-builder/SKILL.md) – Generate a base map from coordinates, refine facades with calibrated photographs and export FBX.
+- [Installation](https://github.com/Billiz1122/real-world-map-builder/blob/main/docs/install.md) – Codex plugin, Windows setup and standalone skills for Claude Code, GitHub Copilot and Codex.
+- [Street references](https://github.com/Billiz1122/real-world-map-builder/blob/main/real-world-map-builder/references/street.md) – Search Panoramax or render views from licensed local 360 photos. Google Street View links are for viewing only.
+- [Examples](https://github.com/Billiz1122/real-world-map-builder#examples) – Bang Saen beach and Barcelona. Approximate geometry requires review.
+- [Thai guide](https://github.com/Billiz1122/real-world-map-builder/blob/main/README.th.md) – วิธีติดตั้งและตัวอย่างเปรียบเทียบกับสถานที่จริง
+
+## Install
+
+npx skills add Billiz1122/real-world-map-builder --skill real-world-map-builder
+
+For the Codex plugin, add the Billiz1122/real-world-map-builder marketplace and select real-world-map-builder@billiz-maps.
