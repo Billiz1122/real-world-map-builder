@@ -1,5 +1,1 @@
-numpy==1.26.4
-scipy>=1.11,<1.18
-shapely==2.1.2
-opencv-python-headless==4.11.0.86
-psutil>=5.9
+-r real-world-map-builder/scripts/requirements.txt

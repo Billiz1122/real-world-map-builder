@@ -4,6 +4,35 @@
 
 [English](README.md) · [คู่มือคำสั่งและผลทดสอบ](docs/advanced.md)
 
+## ติดตั้งอัตโนมัติบน Windows x64
+
+[ดาวน์โหลด ZIP](https://github.com/Billiz1122/real-world-map-builder/archive/refs/heads/main.zip) แล้วแตกทั้งโฟลเดอร์ไว้ในที่เก็บถาวร เลือกดับเบิลคลิกเพียงไฟล์เดียว
+
+| ต้องการใช้ | ไฟล์ |
+|---|---|
+| ปลั๊กอิน Codex ผ่าน Marketplace ของโครงการ | **Install-Codex.cmd** ต้องมีคำสั่ง codex plugin add ใน PATH |
+| สกิลสำหรับ Codex, Claude Code และ GitHub Copilot | **Install.cmd** |
+
+ทั้งสองแบบเตรียม Python และไลบรารีให้ผู้ใช้ปัจจุบัน ตรวจหา Blender เดิม และดาวน์โหลด Blender แบบพกพาเมื่อจำเป็น ต้องใช้อินเทอร์เน็ตและพื้นที่ว่างหลาย GB สำหรับการติดตั้งครั้งแรก เปิดแชตใหม่แล้วสั่ง “ใช้ Real World Map Builder ตรวจเครื่องและรันตัวอย่าง Blender”
+
+### ติดตั้งปลั๊กอินจาก GitHub ผ่าน Codex CLI
+
+หากต้องการใช้ GitHub เป็นแหล่งปลั๊กอินโดยตรง เลือกใช้สองคำสั่งนี้แทนไฟล์ติดตั้ง ต้องมี Git และ Codex CLI ที่รองรับปลั๊กอิน
+
+~~~sh
+codex plugin marketplace add Billiz1122/real-world-map-builder
+codex plugin add real-world-map-builder@billiz-maps
+~~~
+
+ตัวเรียกบน Windows จะจัดเตรียมเครื่องมือเมื่อใช้งาน Blender ครั้งแรก คำสั่ง StreetFree แยกจาก Blender และไม่เปิดเบราว์เซอร์ ดู[คู่มือการติดตั้งและถอดปลั๊กอิน](docs/install.md)
+
+### ตัวเลือกเพิ่มเติม
+
+- ใช้ `Install.cmd --upgrade` เพื่อสำรองและแทนที่สกิลเดิม
+- ใช้ `Install.cmd --runtime-only --scan` เมื่อต้องการ COLMAP และ OpenMVS
+- Hunyuan3D และ Paint มีขนาดใหญ่ ควรตรวจ GPU พื้นที่ว่าง และเงื่อนไขการใช้ก่อนเลือกติดตั้ง
+- หากใช้ macOS หรือ Linux ต้องเตรียม Python 3.11, uv และ Blender เองก่อน
+
 ## หาดบางแสน ชลบุรี
 
 ![ภาพมุมสูงของตัวอย่างหาดบางแสน](docs/images/BangSaen.png)
@@ -35,7 +64,7 @@
 | ภาพวัตถุเดี่ยวพื้นหลังโปร่งใส | shape และ paint | โมเดล GLB ที่ AI ประมาณรูปทรงและสี |
 | OBJ หรือ GLB ที่รู้ความกว้างจริง | assemble | Blender ต้นฉบับ รุ่นลดจำนวนสามเหลี่ยม และ FBX |
 
-## ติดตั้งบน Windows
+## ตั้งค่า Windows เองสำหรับผู้ใช้ขั้นสูง
 
 ติดตั้ง Python 3.11, uv, Git, curl และ Blender แล้วเปิด PowerShell ถ้า Blender อยู่ใน PATH ให้ใช้คำสั่งด้านล่างได้เลย ถ้าอยู่ที่อื่นให้เปลี่ยนบรรทัด $blender เป็นพาธเต็มของ blender.exe
 
@@ -55,7 +84,7 @@ $cli = (Resolve-Path "real-world-map-builder/scripts/rwm.py").Path
 
 ![ภาพอ้างอิง ผลเรนเดอร์ และภาพไฮไลต์จุดที่ต่าง](docs/images/validation.png)
 
-## ติดตั้งให้ AI Agent
+## ติดตั้งให้ AI Agent เฉพาะโปรเจกต์ด้วยตนเอง
 
 เลือกตำแหน่งภายในโปรเจกต์ตาม Agent แล้วทำตาม[คำสั่งคัดลอกและตั้งค่า](README.md#install-for-ai-agents) ให้คัดลอกโฟลเดอร์ชั้นในที่มี SKILL.md พร้อม scripts และ references ทั้งหมด
 

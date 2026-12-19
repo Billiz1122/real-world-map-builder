@@ -5,7 +5,9 @@ description: Build and refine real-world Blender maps from OSM, Street View link
 
 # Real World Map Builder V4
 
-Start with python scripts/rwm.py doctor from this skill directory. Resolve relative tool paths against the skill directory and user data against its workspace. The portable CLI uses RWM_HOME, RWM_CONFIG or ~/.config/real-world-map-builder/config.json. Keep system-specific configuration outside the skill. Invoke build, fit and capture through rwm.py to inherit Blender configuration. No account, remote inference, model download or third-party executable is needed for the basic map beyond Blender and Python dependencies. Use only installed and authorized tools.
+Run commands from this skill directory. On Windows x64, use Run.cmd instead of python scripts/rwm.py for the commands below. For a street-only request use Run.cmd streetfree directly. For Blender tasks start with Run.cmd doctor. This sets up missing core dependencies on first use, including private uv, Python 3.11 and portable Blender when needed. Allow time for downloads. Keep optional scan, shape and paint tools opt-in. When explicitly requested, use Install.cmd --runtime-only with --scan, --hunyuan or --paint. Never reinstall the skill into other agents from a plugin invocation. For a configured runtime you may also use its Python directly. On macOS or Linux use python3.11 scripts/bootstrap.py --runtime-only with uv and Blender installed, then invoke scripts/rwm.py using the reported Python. If setup fails, report the actual failing step and preserve existing configuration.
+
+Start with the doctor report for Blender tasks. Resolve relative tool paths against the skill directory and user data against its workspace. The portable CLI uses RWM_HOME, RWM_CONFIG or ~/.config/real-world-map-builder/config.json. Keep system-specific configuration outside the skill. Invoke build, fit and capture through rwm.py to inherit Blender configuration. No account, remote inference, model download or third-party executable is needed for the basic map beyond Blender and Python dependencies. Use only installed and authorized tools.
 
 ## Choose an evidence source
 

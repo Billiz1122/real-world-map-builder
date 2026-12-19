@@ -1,0 +1,20 @@
+{
+  "name": "billiz-maps",
+  "interface": {
+    "displayName": "Billiz Maps"
+  },
+  "plugins": [
+    {
+      "name": "real-world-map-builder",
+      "source": {
+        "source": "local",
+        "path": "./plugins/real-world-map-builder"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

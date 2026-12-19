@@ -1,0 +1,40 @@
+{
+  "name": "real-world-map-builder",
+  "version": "4.2.0",
+  "description": "Build editable Blender scenes from map pins and authorized photos, check multiple views and export FBX for Roblox.",
+  "author": {
+    "name": "Billiz1122",
+    "url": "https://github.com/Billiz1122"
+  },
+  "homepage": "https://github.com/Billiz1122/real-world-map-builder",
+  "license": "MIT",
+  "keywords": [
+    "blender",
+    "roblox",
+    "maps",
+    "photogrammetry",
+    "streetfree"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Real World Map Builder",
+    "shortDescription": "Build Blender maps and Roblox assets",
+    "longDescription": "Build editable Blender scenes from map pins and authorized photos, check multiple views and export FBX for Roblox. Includes a Windows x64 runtime installer, StreetFree, a calibrated demo and optional scan tools.",
+    "developerName": "Billiz1122",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/Billiz1122/real-world-map-builder",
+    "supportURL": "https://github.com/Billiz1122/real-world-map-builder/issues",
+    "defaultPrompt": [
+      "Check my Blender setup and run the calibration demo.",
+      "สร้างฉาก Blender จากพิกัดและภาพถ่ายของฉัน",
+      "Find open street photos near a map pin with StreetFree."
+    ],
+    "brandColor": "#087F76",
+    "logo": "./assets/map.svg",
+    "composerIcon": "./assets/map.svg"
+  }
+}

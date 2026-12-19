@@ -20,6 +20,28 @@ The beach example follows the approximate shoreline, promenade and road alignmen
 
 ## Quick start
 
+**Windows x64** · [Download ZIP](https://github.com/Billiz1122/real-world-map-builder/archive/refs/heads/main.zip) · [Installation guide](docs/install.md)
+
+Extract the complete archive. Pick **one** installer and keep the folder in place.
+
+| You use | Double-click |
+|---|---|
+| Codex CLI with plugin support | **Install-Codex.cmd** registers the Billiz Maps marketplace and installs the plugin |
+| Standalone Agent Skills for Codex, Claude Code or Copilot | **Install.cmd** installs the skill for the current user |
+
+Both check for existing tools, provision a private Python runtime and download a verified portable Blender if missing. Optional scanners and AI weights are separate. Start a new chat and ask the agent to run the calibration demo.
+
+### Codex plugin via GitHub
+
+~~~sh
+codex plugin marketplace add Billiz1122/real-world-map-builder
+codex plugin add real-world-map-builder@billiz-maps
+~~~
+
+The Windows launcher prepares the runtime on first use when installed through GitHub. This is a community marketplace. See [plugin source](plugins/real-world-map-builder) and [first-run details](docs/install.md).
+
+### Manual environment setup
+
 **Windows PowerShell** · Install [Python 3.11](https://www.python.org/downloads/), [uv](https://docs.astral.sh/uv/), [Git](https://git-scm.com/downloads), curl and [Blender](https://www.blender.org/download/). Make Blender available on PATH or replace the Blender assignment below with the full path to your executable.
 
 ~~~powershell
@@ -47,7 +69,7 @@ Open [the example inputs](real-world-map-builder/references/example.json) to see
 
 ## Install for AI agents
 
-Install the runtime above once. Then copy **only the inner** `real-world-map-builder` folder, including its scripts and references, into your target project. Choose one destination per project.
+For a manual project-only installation, install the runtime above once. Then copy **only the inner** `real-world-map-builder` folder, including its scripts and references, into your target project. Choose one destination per project.
 
 | Client | Project directory | How to start |
 |---|---|---|
